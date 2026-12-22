@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bm2gbevw6octx"]
+
+[ext_resource type="Script" uid="uid://nfb8ndtru1iu" path="res://scenes/diesign.gd" id="1_afe0l"]
+[ext_resource type="Texture2D" uid="uid://s16xlfywucm" path="res://assets/w.png" id="1_l6hgb"]
+[ext_resource type="LabelSettings" uid="uid://b48dbg6gng84m" path="res://font/48.tres" id="2_bsd7a"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=1817410729]
+script = ExtResource("1_afe0l")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=687192527]
+offset_right = 1190.0
+offset_bottom = 684.0
+color = Color(0, 0, 0, 0.19607843)
+
+[node name="Tengkorak" type="TextureRect" parent="." unique_id=1951901655]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -128.0
+offset_right = 128.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_l6hgb")
+
+[node name="Label" type="Label" parent="Tengkorak" unique_id=941363787]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5078125
+anchor_top = 1.0
+anchor_right = 0.5078125
+anchor_bottom = 1.0
+offset_left = -95.0
+offset_top = -18.0
+offset_right = 91.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 1
+text = "try again"
+label_settings = ExtResource("2_bsd7a")
+metadata/_edit_use_anchors_ = true

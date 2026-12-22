@@ -11,6 +11,7 @@ const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
 
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
+var punch: bool = false
 
 func _physics_process(delta: float) -> void:
 	if indikator != null:
@@ -39,7 +40,13 @@ func _gerak_manual() -> void:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-
+		
+	if Input.is_action_just_pressed("dar") and not punch:
+		punch = true
+		anim.play("hit")
+		await get_tree().create_timer(0.6).timeout
+		punch = false
+		
 func _gerak_mengikuti() -> void:
 	if target_follow == null:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -70,20 +77,22 @@ func _gerak_mengikuti() -> void:
 func _update_animasi() -> void:
 	if velocity.x != 0.0:
 		anim.flip_h = velocity.x < 0.0
-
+	if punch:
+		return
 	if is_on_floor():
 		if velocity.x != 0.0:
 			anim.play("run")
 		else:
 			anim.play("idle")
-
+	if not is_on_floor():
+		anim.play("jump")
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("die"):
+		await Diesign.munculkan(0.5)
 		get_tree().call_deferred("reload_current_scene")
-	
-
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
-	if body.is_in_group("die"):
-		get_tree().call_deferred("reload_current_scene")
+	if body.is_in_group("hantu"):
+		if body.has_method("punchd"):
+			body.punchd()

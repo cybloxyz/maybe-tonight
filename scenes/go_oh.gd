@@ -11,6 +11,7 @@ const CAHAYA_SCENE = preload("res://scenes/cahaya_peluru.tscn")
 
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
+var punched: bool = false
 
 func _physics_process(delta: float) -> void:
 	if indikator != null:
@@ -92,9 +93,30 @@ func _gerak_mengikuti() -> void:
 func _update_animasi() -> void:
 	if velocity.x != 0.0:
 		anim.flip_h = velocity.x < 0.0
+	
+	if punched:
+		return
 
 	if is_on_floor():
 		if velocity.x != 0.0:
 			anim.play("run")
 		else:
 			anim.play("idle")
+
+
+func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("die"):
+		global_position = target_follow.global_position + Vector2(-25.0, -20.0)
+
+func punchd() -> void:
+	punched = true
+	anim.play("vanish")
+	
+	if target_follow != null :	# Contoh: hantu terpental menjauh dari cewek kuning
+		var arah_mental := (global_position - target_follow.global_position).normalized()
+		velocity = arah_mental * 350.0
+		
+	await get_tree().create_timer(1).timeout
+	punched = false
+		
+		
