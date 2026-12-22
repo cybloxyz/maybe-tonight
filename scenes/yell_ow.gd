@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const SPEED = 200.0
 const JUMP_VELOCITY = -320.0
-const FOLLOW_DISTANCE = 45.0 # Jarak maksimal sebelum karakter kedua mulai mengejar
+const FOLLOW_DISTANCE = 50.0  # Jarak maksimal sebelum karakter kedua mulai mengejar
 const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
@@ -11,7 +11,9 @@ const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
 
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
+var stay_mode: bool = false
 var punch: bool = false
+var got_hit: bool = false
 
 func _physics_process(delta: float) -> void:
 	if indikator != null:
@@ -32,6 +34,9 @@ func _physics_process(delta: float) -> void:
 	_update_animasi()
 
 func _gerak_manual() -> void:
+	if Input.is_action_just_pressed("stay"):
+		stay_mode = not stay_mode
+		
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
@@ -44,7 +49,7 @@ func _gerak_manual() -> void:
 	if Input.is_action_just_pressed("dar") and not punch:
 		punch = true
 		anim.play("hit")
-		await get_tree().create_timer(0.6).timeout
+		await get_tree().create_timer(0.45).timeout
 		punch = false
 		
 func _gerak_mengikuti() -> void:
@@ -54,6 +59,12 @@ func _gerak_mengikuti() -> void:
 
 	var jarak_x := target_follow.global_position.x - global_position.x
 	var jarak_total := global_position.distance_to(target_follow.global_position)
+	
+	if stay_mode:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		if jarak_total <= MAX_DISTANCE:
+			return
+		stay_mode = false
 
 	# Teleportasi dekat jika benar-benar tertinggal jauh/nyangkut
 	if jarak_total > MAX_DISTANCE:
@@ -77,7 +88,7 @@ func _gerak_mengikuti() -> void:
 func _update_animasi() -> void:
 	if velocity.x != 0.0:
 		anim.flip_h = velocity.x < 0.0
-	if punch:
+	if punch or got_hit:
 		return
 	if is_on_floor():
 		if velocity.x != 0.0:
@@ -91,6 +102,13 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("die"):
 		await Diesign.munculkan(0.5)
 		get_tree().call_deferred("reload_current_scene")
+	if area.is_in_group("grass"):
+		got_hit = true
+		if area.has_method("animasi"):
+			area.animasi()
+		anim.play("got")
+		await get_tree().create_timer(0.5).timeout
+		got_hit = false
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("hantu"):

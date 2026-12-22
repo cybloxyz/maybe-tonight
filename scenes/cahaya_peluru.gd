@@ -12,7 +12,7 @@ func _ready() -> void:
 	posisi_awal = global_position
 	
 	# Menghilang otomatis setelah 5 detik (baik mode E maupun R)
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(5.0).timeout
 	queue_free()
 
 func _physics_process(delta: float) -> void:

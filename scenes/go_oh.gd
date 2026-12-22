@@ -12,6 +12,7 @@ const CAHAYA_SCENE = preload("res://scenes/cahaya_peluru.tscn")
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
 var punched: bool = false
+var stay_mode: bool = false
 
 func _physics_process(delta: float) -> void:
 	if indikator != null:
@@ -32,6 +33,9 @@ func _physics_process(delta: float) -> void:
 	_update_animasi()
 
 func _gerak_manual() -> void:
+	if Input.is_action_just_pressed("stay"):
+		stay_mode = not stay_mode
+		
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
@@ -72,6 +76,12 @@ func _gerak_mengikuti() -> void:
 
 	var jarak_x := target_follow.global_position.x - global_position.x
 	var jarak_total := global_position.distance_to(target_follow.global_position)
+	
+	if stay_mode:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		if jarak_total <= MAX_DISTANCE:
+			return
+		stay_mode = false
 
 	# Teleportasi dekat jika benar-benar tertinggal jauh/nyangkut
 	if jarak_total > MAX_DISTANCE:
