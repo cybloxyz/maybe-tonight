@@ -24,8 +24,16 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gt5g8"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pui1t"]
 size = Vector2(146.5, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qkxju"]
+size = Vector2(130, 743)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_08bal"]
+size = Vector2(1159, 20)
 
 [node name="scene" type="Node2D" unique_id=118853098]
 script = ExtResource("1_t7and")
@@ -44,14 +52,25 @@ tile_set = ExtResource("2_4msxo")
 tile_map_data = PackedByteArray("AAAkAAkAAQANAAEAAAAQAAgAAQAMAAEAAAAKAAsAAQANAAEAAAAZAAgAAQANAAEAAAAVABYAAQANAAEAAAAuAAkAAQANAAEAAAA=")
 tile_set = ExtResource("2_4msxo")
 
+[node name="plantg2" parent="." unique_id=1806108088 instance=ExtResource("10_7ftgl")]
+position = Vector2(1002.9999, 577)
+rotation = -0.43633232
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="plantg5" parent="." unique_id=1710178057 instance=ExtResource("10_7ftgl")]
+position = Vector2(934, 612)
+rotation = -0.43633232
+scale = Vector2(0.99999994, 0.99999994)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1937437192]
 position = Vector2(116, 82.00003)
 scale = Vector2(0.99999994, 0.99999994)
 zoom = Vector2(3.5, 3.5)
 limit_left = 0
 limit_top = 0
-limit_right = 950
+limit_right = 1150
 limit_bottom = 650
+limit_smoothed = true
 
 [node name="Player2" parent="." unique_id=225356616 groups=["player"] instance=ExtResource("4_gjmho")]
 position = Vector2(10, 124)
@@ -89,7 +108,7 @@ position = Vector2(448, 340)
 position = Vector2(528, 339)
 
 [node name="Player1" parent="." unique_id=2146705839 instance=ExtResource("3_5fb3c")]
-position = Vector2(71, 463.99997)
+position = Vector2(1109, 519)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
 
@@ -111,8 +130,9 @@ position = Vector2(373, 340)
 [node name="grass8" parent="." unique_id=120847820 instance=ExtResource("8_7182s")]
 position = Vector2(349, 355)
 
-[node name="skeletonhead" parent="." unique_id=1068936792 instance=ExtResource("9_tpwpp")]
+[node name="skeletonhead" parent="." unique_id=1068936792 node_paths=PackedStringArray("portal") instance=ExtResource("9_tpwpp")]
 position = Vector2(625, 331)
+portal = NodePath("../portal")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=444661444 groups=["gelap"]]
 visible = false
@@ -128,9 +148,20 @@ position = Vector2(1080, 49)
 aktif_dari_awal = true
 target_posisi = Vector2(1000, 40)
 
-[node name="plantg" parent="." unique_id=1710178057 instance=ExtResource("10_7ftgl")]
+[node name="plantg" parent="." unique_id=1521496564 instance=ExtResource("10_7ftgl")]
 position = Vector2(962.99994, 595.99994)
 rotation = -0.43633232
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="plantg" unique_id=1767801665]
+shape = SubResource("RectangleShape2D_gt5g8")
+
+[node name="plantg3" parent="." unique_id=1866504883 instance=ExtResource("10_7ftgl")]
+position = Vector2(1042, 558.00006)
+rotation = -0.43633232
+
+[node name="plantg4" parent="." unique_id=2122653563 instance=ExtResource("10_7ftgl")]
+position = Vector2(984, 217)
+rotation = 3.1415927
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=1403718057 groups=["die"]]
 position = Vector2(859, 443)
@@ -152,6 +183,26 @@ position = Vector2(63, 527)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D5" unique_id=473005265]
 position = Vector2(12.75, -229)
 shape = SubResource("RectangleShape2D_pui1t")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=347079327]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=693934633]
+position = Vector2(-64, 361.5)
+shape = SubResource("RectangleShape2D_qkxju")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=408555900]
+position = Vector2(1280, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=532927239]
+position = Vector2(-64, 361.5)
+shape = SubResource("RectangleShape2D_qkxju")
+
+[node name="die" type="Area2D" parent="." unique_id=2135199599 groups=["die"]]
+position = Vector2(-5, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="die" unique_id=1361956571]
+position = Vector2(582, 729)
+shape = SubResource("RectangleShape2D_08bal")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]

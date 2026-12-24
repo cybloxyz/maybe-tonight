@@ -8,13 +8,14 @@ const JUMP_VELOCITY = -320.0
 const FOLLOW_DISTANCE = 80.0  # Jarak maksimal sebelum karakter kedua mulai mengejar
 const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
 const MAX_STAY = 500.0
-const DAMAGE_GROUPS: Array[String] = ["enemy", "grass"] # Hapus/tambah group sesuai kebutuhan
+const DAMAGE_GROUPS: Array[String] = ["enemy", "grass", "danger"] # Hapus/tambah group sesuai kebutuhan
 
 @export var max_hp: int = 3
 @export var invuln_time: float = 0.8
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var indikator: Polygon2D = $Indikator
+@onready var indikator2: Polygon2D = $Indikator2
 
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
@@ -36,6 +37,13 @@ func _physics_process(delta: float) -> void:
 		
 	if not is_active and Input.is_action_just_pressed("stay"):
 		stay_mode = not stay_mode
+
+	var tampil_stay := (not is_active) and stay_mode
+	if indikator2 != null:
+		indikator2.visible = tampil_stay
+		if tampil_stay:
+			indikator2.position.y = -25.0 + sin(Time.get_ticks_msec() * 0.008) * 2.5
+		
 
 	if indikator != null:
 		indikator.visible = is_active
@@ -174,6 +182,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 	if area.is_in_group("grass") and area.has_method("animasi"):
 		area.animasi()
+		
 
 	_coba_kena_damage(area, 1)
 

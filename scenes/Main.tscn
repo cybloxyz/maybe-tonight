@@ -19,6 +19,9 @@ gradient = SubResource("Gradient_c01mt")
 width = 500
 height = 500
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlsqs"]
+size = Vector2(130, 743)
+
 [node name="Main" type="Node2D" unique_id=538386685]
 script = ExtResource("1_rvslj")
 
@@ -88,6 +91,19 @@ target_scene = "uid://b7rcniehls5rp"
 
 [node name="CanvasLayer" parent="." unique_id=1817410729 instance=ExtResource("8_jlsqs")]
 visible = false
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1769032731]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=925893376]
+position = Vector2(-64, 361.5)
+shape = SubResource("RectangleShape2D_jlsqs")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1909106343]
+position = Vector2(1108, -30)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=629011435]
+position = Vector2(-64, 361.5)
+shape = SubResource("RectangleShape2D_jlsqs")
 
 [connection signal="area_entered" from="Area2D" to="Player1" method="_on_area_2d_area_entered"]
 [connection signal="area_entered" from="Area2D" to="Player2" method="_on_area_2d_area_entered"]

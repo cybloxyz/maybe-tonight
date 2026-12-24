@@ -284,6 +284,7 @@ sprite_frames = SubResource("SpriteFrames_qkxju")
 animation = &"vanish"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=544053077]
+collision_mask = 5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1679880330]
 position = Vector2(0, -1)
@@ -299,6 +300,11 @@ shape = SubResource("CapsuleShape2D_qkxju")
 [node name="Indikator" type="Polygon2D" parent="." unique_id=1637392852]
 position = Vector2(0, -15)
 color = Color(0.77857596, 0, 0.21406794, 1)
+polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
+
+[node name="Indikator2" type="Polygon2D" parent="." unique_id=1873793412]
+position = Vector2(0, -12)
+color = Color(0, 0.7411765, 0.30588236, 1)
 polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

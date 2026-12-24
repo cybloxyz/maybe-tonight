@@ -3,6 +3,8 @@ extends Area2D
 @onready var animate: AnimatedSprite2D = $AnimatedSprite2D
 @onready var smoke: AnimatedSprite2D = $AnimatedSprite2D2
 
+@export var portal: Area2D 
+
 var muncul: bool = false
 
 func _ready() -> void:
@@ -19,7 +21,13 @@ func anim() -> void:
 	
 	get_tree().call_group("light", "hide")
 	get_tree().call_group("gelap", "hide")
-	get_tree().call_group("portal", "show")
+
+	if portal != null:
+		if portal.has_method("buka_portal"):
+			portal.buka_portal()
+		else:
+			portal.visible = true
+			portal.set_deferred("monitoring", true)
 
 	if smoke != null:
 		smoke.visible = true

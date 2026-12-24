@@ -268,5 +268,10 @@ position = Vector2(0, -12)
 color = Color(0.77857596, 0, 0.21406794, 1)
 polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
 
+[node name="Indikator2" type="Polygon2D" parent="." unique_id=1699428581]
+position = Vector2(0, -12)
+color = Color(0, 0.7411765, 0.30588236, 1)
+polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

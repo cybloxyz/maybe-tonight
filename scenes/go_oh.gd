@@ -11,6 +11,7 @@ const CAHAYA_SCENE = preload("res://scenes/cahaya_peluru.tscn")
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var indikator: Polygon2D = get_node_or_null("Indikator")
+@onready var indikator2: Polygon2D = $Indikator2
 
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
@@ -20,6 +21,8 @@ var is_floating: bool = false
 var _last_accept_time_sec: float = -10.0
 @export var skeleton: bool = false
 var _tog_aktif: Area2D = null
+var _killed: Area2D = null
+var jumlah_tembak: float = 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -30,14 +33,23 @@ func _physics_process(delta: float) -> void:
 
 	if not is_active and Input.is_action_just_pressed("stay"):
 		stay_mode = not stay_mode
+		
+	var tampil_stay := (not is_active) and stay_mode
+	if indikator2 != null:
+		indikator2.visible = tampil_stay
+		if tampil_stay:
+			indikator2.position.y = -25.0 + sin(Time.get_ticks_msec() * 0.008) * 2.5
 	
 	# Di _physics_process():
+	if is_active and Input.is_action_just_pressed("tembak_suar"):
+		jumlah_tembak += 1
+		if _tog_aktif != null and _tog_aktif.has_method("smkoi") and jumlah_tembak >=5:
+			_tog_aktif.smkoi()
+			
 	if is_active and Input.is_action_just_pressed("tembak"):
 		if _tog_aktif != null and _tog_aktif.has_method("anim"):
 			_tog_aktif.anim()
-
-
-
+			
 	# Gravitasi hanya berlaku saat TIDAK floating
 	if not is_floating and not is_on_floor():
 		velocity += get_gravity() * delta
@@ -171,6 +183,12 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		global_position = target_follow.global_position + Vector2(-25.0, -20.0)
 	if area.is_in_group("tog"):
 		_tog_aktif = area
+#	if area.is_in_group("danger"):
+#		if is_active and Input.is_action_just_pressed("tembak_suar"):
+#			jumlah_tembak += 1
+#			if jumlah_tembak >= 5.0:
+#				area.queue_free()
+		
 
 func punchd() -> void:
 	punched = true
