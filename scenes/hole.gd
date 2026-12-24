@@ -20,7 +20,7 @@ func set_portal_aktif(status: bool) -> void:
 	monitoring = status
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("player") or body.name == "Player2":
+	if body.is_in_group("cewek") or body.name == "Player1":
 		# Mode 1: Pindah Scene
 		if target_scene != "":
 			get_tree().call_deferred("change_scene_to_file", target_scene)

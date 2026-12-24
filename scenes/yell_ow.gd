@@ -29,6 +29,29 @@ var hp: int
 func _ready() -> void:
 	hp = max_hp
 	hp_changed.emit(hp, max_hp)
+	CahayaGlobal.gelap_menyiksa.connect(_on_gelap_menyiksa)
+	
+func _on_gelap_menyiksa() -> void:
+	if not CahayaGlobal.modulate_aktif:
+		return
+	if not is_active or is_dead or is_invulnerable:
+		return
+
+	hp = max(hp - 1, 0)
+	hp_changed.emit(hp, max_hp)
+
+	if hp <= 0:
+		_mati()
+		return
+
+	is_invulnerable = true
+	got_hit = true
+	if anim != null and anim.sprite_frames != null and anim.sprite_frames.has_animation("got"):
+		anim.play("got")
+	_blink_invuln()
+	await get_tree().create_timer(invuln_time).timeout
+	got_hit = false
+	is_invulnerable = false
 
 func _physics_process(delta: float) -> void:
 	if is_dead:

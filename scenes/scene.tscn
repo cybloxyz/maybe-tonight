@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://dgkv2ut8sew22" path="res://scenes/plantg.tscn" id="10_7ftgl"]
 [ext_resource type="Script" uid="uid://c1unm123vr2oi" path="res://scenes/canvas_modulate.gd" id="11_dqloj"]
 [ext_resource type="PackedScene" uid="uid://1ihm8a0ne3h8" path="res://scenes/hole.tscn" id="12_5yiy0"]
+[ext_resource type="PackedScene" uid="uid://b7umax3uepoqv" path="res://scenes/skelo.tscn" id="13_0f71q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7182s"]
 size = Vector2(416, 70)
@@ -29,7 +30,7 @@ fill_to = Vector2(0, 0)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gt5g8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pui1t"]
-size = Vector2(146.5, 14)
+size = Vector2(163.25, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qkxju"]
 size = Vector2(130, 743)
@@ -64,6 +65,11 @@ position = Vector2(934, 612)
 rotation = -0.43633232
 scale = Vector2(0.99999994, 0.99999994)
 
+[node name="hole" parent="." unique_id=642264375 instance=ExtResource("12_5yiy0")]
+position = Vector2(860.00006, 654)
+scale = Vector2(3, 3)
+target_scene = "uid://tbd5elwy2r7e"
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1937437192]
 position = Vector2(116, 82.00003)
 scale = Vector2(0.99999994, 0.99999994)
@@ -71,7 +77,7 @@ zoom = Vector2(3.5, 3.5)
 limit_left = 0
 limit_top = 0
 limit_right = 1150
-limit_bottom = 650
+limit_bottom = 700
 limit_smoothed = true
 
 [node name="Player2" parent="." unique_id=225356616 groups=["player"] instance=ExtResource("4_gjmho")]
@@ -110,7 +116,7 @@ position = Vector2(448, 340)
 position = Vector2(528, 339)
 
 [node name="Player1" parent="." unique_id=2146705839 instance=ExtResource("3_5fb3c")]
-position = Vector2(1109, 519)
+position = Vector2(34, 124.99999)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
 
@@ -140,6 +146,7 @@ portal = NodePath("../portal")
 visible = false
 color = Color(0.10747974, 0.10747973, 0.107479684, 1)
 script = ExtResource("11_dqloj")
+warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=300549665 groups=["light"]]
 position = Vector2(626, 331)
@@ -170,7 +177,7 @@ rotation = 3.1415927
 position = Vector2(859, 443)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=1396897910]
-position = Vector2(15, 20)
+position = Vector2(21.375, -4)
 shape = SubResource("RectangleShape2D_pui1t")
 
 [node name="Area2D4" type="Area2D" parent="." unique_id=1280934929 groups=["die"]]
@@ -207,9 +214,9 @@ position = Vector2(-5, -16)
 position = Vector2(582, 729)
 shape = SubResource("RectangleShape2D_08bal")
 
-[node name="hole" parent="." unique_id=642264375 instance=ExtResource("12_5yiy0")]
-position = Vector2(860.00006, 654)
-scale = Vector2(3, 3)
+[node name="Area2D6" parent="." unique_id=1205897988 node_paths=PackedStringArray("portal") instance=ExtResource("13_0f71q")]
+position = Vector2(801, 513)
+portal = NodePath("../hole")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]

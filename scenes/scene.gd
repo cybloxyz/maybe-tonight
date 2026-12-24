@@ -12,9 +12,18 @@ func _ready() -> void:
 	# Saling menargetkan satu sama lain
 	player1.target_follow = player2
 	player2.target_follow = player1
+	buka_dialog(DIALOG_OTOMATIS, "start")
 	_set_karakter_aktif(0)
 	
-	DialogueManager.show_dialogue_balloon(DIALOG_OTOMATIS, "start")
+func buka_dialog(resource: Resource, title: String = "start") -> void:
+	CahayaGlobal.set_dialog_aktif(true)
+	var balloon := DialogueManager.show_dialogue_balloon(resource, title)
+	if balloon != null:
+		await balloon.tree_exited
+	else:
+		await DialogueManager.dialogue_ended
+	CahayaGlobal.set_dialog_aktif(false)
+
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ganti_karakter"):

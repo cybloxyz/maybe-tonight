@@ -213,8 +213,9 @@ animations = [{
 "speed": 12.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_qkxju"]
-radius = 34.234486
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nhi4k"]
+radius = 44.0
+height = 112.0
 
 [node name="plantg" type="Area2D" unique_id=1710178057 groups=["danger", "tog"]]
 collision_layer = 5
@@ -226,7 +227,8 @@ sprite_frames = SubResource("SpriteFrames_pui1t")
 animation = &"direction"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=370564411]
-shape = SubResource("CircleShape2D_qkxju")
+position = Vector2(0, -40)
+shape = SubResource("CapsuleShape2D_nhi4k")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1686021771]
 position = Vector2(5, 5)

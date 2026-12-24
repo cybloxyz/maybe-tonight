@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bmxrhnujp0ahb" path="res://scenes/canvas.gd" id="1_owpp6"]
 [ext_resource type="FontFile" uid="uid://c2q30pxhb81hh" path="res://assets/webfontkit-BoldPixels/BoldPixels.otf" id="2_o314q"]
 [ext_resource type="Script" uid="uid://757fsi02us6p" path="res://scenes/progbar.gd" id="2_sxins"]
+[ext_resource type="LabelSettings" uid="uid://eolohgiwe1g0" path="res://tress/24.tres" id="4_o314q"]
+[ext_resource type="Script" uid="uid://dw6wcporw0yg8" path="res://scenes/hp_progbar.gd" id="5_bvnf8"]
+[ext_resource type="LabelSettings" uid="uid://bixuy3ivfon0s" path="res://tress/10.tres" id="6_y5mtt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pui1t"]
 bg_color = Color(0, 0.72156864, 0.011764706, 1)
@@ -17,21 +20,89 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gt5g8"]
+bg_color = Color(0.66, 0, 0.010999832, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 6
+
 [node name="CanvasLayer" type="CanvasLayer" unique_id=551579565]
 script = ExtResource("1_owpp6")
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1575765954]
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1575765954 node_paths=PackedStringArray("label_safe")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -277.0
+offset_left = -319.0
 offset_top = 15.0
 offset_right = -18.0
-offset_bottom = 39.0
+offset_bottom = 38.0
 grow_horizontal = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("2_o314q")
 theme_override_styles/background = SubResource("StyleBoxFlat_pui1t")
 value = 100.0
 script = ExtResource("2_sxins")
-warna_penuh_tint = Color(0.68467975, 0, 0.052854925, 1)
+label_safe = NodePath("../Label")
+
+[node name="Label" type="Label" parent="." unique_id=157227746]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -176.0
+offset_top = 16.0
+offset_right = -122.0
+offset_bottom = 39.0
+grow_horizontal = 0
+label_settings = ExtResource("4_o314q")
+
+[node name="ProgressBar2" type="ProgressBar" parent="." unique_id=663265936]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -277.0
+offset_top = 44.0
+offset_right = -18.0
+offset_bottom = 54.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_o314q")
+theme_override_styles/background = SubResource("StyleBoxFlat_gt5g8")
+value = 100.0
+fill_mode = 1
+show_percentage = false
+script = ExtResource("5_bvnf8")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="ProgressBar2" unique_id=1539912855]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.5
+offset_top = -5.0
+offset_right = 5.5
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HP"
+label_settings = ExtResource("6_y5mtt")
+
+[node name="Label2" type="Label" parent="." unique_id=2009732389]
+custom_minimum_size = Vector2(4, 4)
+custom_maximum_size = Vector2(12, 10)
+offset_left = 857.0
+offset_top = 44.0
+offset_right = 869.0
+offset_bottom = 54.0
+text = "HP"
+label_settings = ExtResource("6_y5mtt")

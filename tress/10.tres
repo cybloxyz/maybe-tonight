@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://bixuy3ivfon0s"]
+
+[ext_resource type="FontFile" uid="uid://c2q30pxhb81hh" path="res://assets/webfontkit-BoldPixels/BoldPixels.otf" id="1_ifmws"]
+
+[resource]
+font = ExtResource("1_ifmws")
+font_size = 10
