@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://g32um0mltv5d" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.gd" id="2_qkmqt"]
 [ext_resource type="FontFile" uid="uid://c2q30pxhb81hh" path="res://assets/webfontkit-BoldPixels/BoldPixels.otf" id="2_u045a"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
+[ext_resource type="Texture2D" uid="uid://biclk05n8d1gi" path="res://assets/1-pixel-dialog-inventory-b5a57f3b/pixel-dialog-inventory/dialog/dialog_parchment_96x32.png" id="4_m0o5a"]
+[ext_resource type="StyleBox" uid="uid://baqryf4or5iu6" path="res://tress/stylecont.tres" id="6_i80d5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -76,6 +78,9 @@ MarginContainer/constants/margin_right = 30
 MarginContainer/constants/margin_top = 15
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2eglp"]
+texture = ExtResource("4_m0o5a")
+
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
 tracks/0/type = "bezier"
@@ -112,6 +117,11 @@ _data = {
 &"progress": SubResource("Animation_qkmqt")
 }
 
+[sub_resource type="Theme" id="Theme_m0o5a"]
+default_font = ExtResource("2_u045a")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3fv2q"]
+
 [node name="ExampleBalloon" type="CanvasLayer" unique_id=38036521]
 layer = 100
 script = ExtResource("1_36de5")
@@ -140,6 +150,7 @@ grow_vertical = 0
 clip_children = 2
 layout_mode = 2
 mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_2eglp")
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer/PanelContainer" unique_id=903640783]
 layout_mode = 2
@@ -162,6 +173,7 @@ unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.501961)
 layout_mode = 2
 mouse_filter = 1
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("2_u045a")
 bbcode_enabled = true
 text = "Character"
@@ -173,6 +185,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 1
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_fonts/normal_font = ExtResource("2_u045a")
 bbcode_enabled = true
 fit_content = true
@@ -200,6 +213,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_m0o5a")
 
 [node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/CenterContainer" unique_id=1801308483 node_paths=PackedStringArray("response_template")]
 unique_name_in_owner = true
@@ -213,7 +227,17 @@ auto_focus_first_item = false
 
 [node name="ResponseExample" type="Button" parent="Balloon/CenterContainer/ResponsesMenu" unique_id=1446810977]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0.3529412, 0.19215687, 0.05490196, 1)
+theme_override_colors/font_pressed_color = Color(0.3529412, 0.19215687, 0.05490196, 1)
+theme_override_colors/font_hover_color = Color(0.3529412, 0.19215687, 0.05490196, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.3529412, 0.19215687, 0.05490196, 1)
 theme_override_fonts/font = ExtResource("2_u045a")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_3fv2q")
+theme_override_styles/pressed = ExtResource("6_i80d5")
+theme_override_styles/hover = ExtResource("6_i80d5")
+theme_override_styles/disabled = ExtResource("6_i80d5")
+theme_override_styles/focus = ExtResource("6_i80d5")
 text = "Response example"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]

@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 Diesign="*uid://bm2gbevw6octx"
 DialogueManager="*uid://c3rodes2l3gxb"
+Canvas="*uid://b56gcym8bqwu4"
+CahayaGlobal="*uid://bam6uvfxky5b5"
 
 [dialogue_manager]
 

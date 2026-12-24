@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://bnjjey0jhrmq4" path="res://scenes/plantg4.tscn" id="8_7182s"]
 [ext_resource type="PackedScene" uid="uid://c2umhfxdts1e4" path="res://scenes/skel.tscn" id="9_tpwpp"]
 [ext_resource type="PackedScene" uid="uid://dgkv2ut8sew22" path="res://scenes/plantg.tscn" id="10_7ftgl"]
+[ext_resource type="Script" uid="uid://c1unm123vr2oi" path="res://scenes/canvas_modulate.gd" id="11_dqloj"]
+[ext_resource type="PackedScene" uid="uid://1ihm8a0ne3h8" path="res://scenes/hole.tscn" id="12_5yiy0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7182s"]
 size = Vector2(416, 70)
@@ -137,6 +139,7 @@ portal = NodePath("../portal")
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=444661444 groups=["gelap"]]
 visible = false
 color = Color(0.10747974, 0.10747973, 0.107479684, 1)
+script = ExtResource("11_dqloj")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=300549665 groups=["light"]]
 position = Vector2(626, 331)
@@ -203,6 +206,10 @@ position = Vector2(-5, -16)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="die" unique_id=1361956571]
 position = Vector2(582, 729)
 shape = SubResource("RectangleShape2D_08bal")
+
+[node name="hole" parent="." unique_id=642264375 instance=ExtResource("12_5yiy0")]
+position = Vector2(860.00006, 654)
+scale = Vector2(3, 3)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]

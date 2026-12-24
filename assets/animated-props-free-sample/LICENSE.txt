@@ -1,0 +1,17 @@
+TIDY FORGE — ASSET LICENSE
+Hex Terrain Vol. 1 — 32x32 Pixel Hex Tiles
+Copyright (c) 2026 Tidy Forge (Tidyforge Studio). All rights reserved.
+
+YOU MAY:
+- Use these assets in an unlimited number of personal AND commercial games and projects.
+- Modify, recolour, and adapt the assets for use in your projects.
+- Sell and distribute games/projects that incorporate the assets. There is no revenue limit.
+- Credit is appreciated but NOT required. Suggested credit: "Hex terrain by Tidy Forge (tidyforge.gumroad.com)".
+
+YOU MAY NOT:
+- Resell, redistribute, sublicense, or share the assets themselves (original or modified) as a standalone asset pack, template, toolkit, stock art, NFT, or in any form where the assets are the product being sold or given away.
+- Claim the assets as your own original artwork.
+- Use the assets to train artificial-intelligence or machine-learning models or datasets.
+
+This license is non-exclusive and non-transferable except as part of a finished game/project that incorporates the assets.
+Assets are provided "as is" without warranty of any kind.

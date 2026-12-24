@@ -3,7 +3,7 @@ extends Area2D
 @export var speed: float = 350.0
 var arah: Vector2 = Vector2.RIGHT
 var is_suar: bool = false
-var jarak_maksimal: float = 140.0 # Jarak berhenti untuk mode R (suar)
+var jarak_maksimal: float = 50.0 
 
 var posisi_awal: Vector2
 var sudah_berhenti: bool = false

@@ -13,13 +13,17 @@ const CAHAYA_SCENE = preload("res://scenes/cahaya_peluru.tscn")
 @onready var indikator: Polygon2D = get_node_or_null("Indikator")
 @onready var indikator2: Polygon2D = $Indikator2
 
+@export var cahaya_bar: ProgressBar
+@export var radius_suar_hantu: float = 140.0
+@export var skeleton: bool = false
+
+
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
 var punched: bool = false
 var stay_mode: bool = false
 var is_floating: bool = false
 var _last_accept_time_sec: float = -10.0
-@export var skeleton: bool = false
 var _tog_aktif: Area2D = null
 var _killed: Area2D = null
 var jumlah_tembak: float = 0.0
@@ -123,6 +127,8 @@ func _tembak_cahaya(mode_suar: bool) -> void:
 		if light:
 			light.texture_scale = 1.6
 			light.energy = 1.4
+		_beri_suar_ke_hantu()
+
 
 	get_parent().add_child(peluru)
 
@@ -212,3 +218,9 @@ func set_active(active: bool) -> void:
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	if area == _tog_aktif:
 		_tog_aktif = null
+		
+func _beri_suar_ke_hantu() -> void:
+	for hantu in get_tree().get_nodes_in_group("hantu"):
+		if hantu is Node2D and global_position.distance_to(hantu.global_position) <= 140.0:
+			CahayaGlobal.tambah_suar_hantu()
+			break

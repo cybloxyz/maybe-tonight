@@ -1,0 +1,52 @@
+{
+ "pack": "Animated Props Vol. 1",
+ "line": "G - animated props",
+ "size": [
+  32,
+  32
+ ],
+ "frames_per_prop": 4,
+ "pivot": "bottom-centre (ground y=29, except portal/candle centre-grounded)",
+ "props": {
+  "treasure_chest": {
+   "frames": 4,
+   "fps": 4,
+   "files": "treasure_chest/"
+  },
+  "stone_door": {
+   "frames": 4,
+   "fps": 4,
+   "files": "stone_door/"
+  },
+  "torch": {
+   "frames": 4,
+   "fps": 8,
+   "files": "torch/"
+  },
+  "campfire": {
+   "frames": 4,
+   "fps": 8,
+   "files": "campfire/"
+  },
+  "candle_cluster": {
+   "frames": 4,
+   "fps": 8,
+   "files": "candle_cluster/"
+  },
+  "spike_trap": {
+   "frames": 4,
+   "fps": 6,
+   "files": "spike_trap/"
+  },
+  "lever": {
+   "frames": 4,
+   "fps": 4,
+   "files": "lever/"
+  },
+  "magic_portal": {
+   "frames": 4,
+   "fps": 8,
+   "files": "magic_portal/"
+  }
+ }
+}

@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://baqryf4or5iu6"]
+
+[ext_resource type="Texture2D" uid="uid://biclk05n8d1gi" path="res://assets/1-pixel-dialog-inventory-b5a57f3b/pixel-dialog-inventory/dialog/dialog_parchment_96x32.png" id="1_jumqb"]
+
+[resource]
+texture = ExtResource("1_jumqb")
+expand_margin_left = 10.0
+expand_margin_top = 5.0
+expand_margin_right = 10.0
+expand_margin_bottom = 5.0

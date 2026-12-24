@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b56gcym8bqwu4"]
+
+[ext_resource type="Script" uid="uid://bmxrhnujp0ahb" path="res://scenes/canvas.gd" id="1_owpp6"]
+[ext_resource type="FontFile" uid="uid://c2q30pxhb81hh" path="res://assets/webfontkit-BoldPixels/BoldPixels.otf" id="2_o314q"]
+[ext_resource type="Script" uid="uid://757fsi02us6p" path="res://scenes/progbar.gd" id="2_sxins"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pui1t"]
+bg_color = Color(0, 0.72156864, 0.011764706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(5.4147094e-08, 0.18734196, 0.0028848248, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 10
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=551579565]
+script = ExtResource("1_owpp6")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1575765954]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -277.0
+offset_top = 15.0
+offset_right = -18.0
+offset_bottom = 39.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_o314q")
+theme_override_styles/background = SubResource("StyleBoxFlat_pui1t")
+value = 100.0
+script = ExtResource("2_sxins")
+warna_penuh_tint = Color(0.68467975, 0, 0.052854925, 1)
