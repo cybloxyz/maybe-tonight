@@ -1,21 +1,42 @@
 extends CharacterBody2D
 
+signal hp_changed(current_hp: int, max_hp: int)
+signal died
+
 const SPEED = 200.0
 const JUMP_VELOCITY = -320.0
-const FOLLOW_DISTANCE = 50.0  # Jarak maksimal sebelum karakter kedua mulai mengejar
+const FOLLOW_DISTANCE = 80.0  # Jarak maksimal sebelum karakter kedua mulai mengejar
 const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
+const MAX_STAY = 500.0
+const DAMAGE_GROUPS: Array[String] = ["enemy", "grass"] # Hapus/tambah group sesuai kebutuhan
+
+@export var max_hp: int = 3
+@export var invuln_time: float = 0.8
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var indikator: Polygon2D = $Indikator
-
 
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
 var stay_mode: bool = false
 var punch: bool = false
 var got_hit: bool = false
+var is_invulnerable: bool = false
+var is_dead: bool = false
+var hp: int
+
+func _ready() -> void:
+	hp = max_hp
+	hp_changed.emit(hp, max_hp)
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		move_and_slide()
+		return
+		
+	if not is_active and Input.is_action_just_pressed("stay"):
+		stay_mode = not stay_mode
+
 	if indikator != null:
 		indikator.visible = is_active
 		if is_active:
@@ -34,10 +55,10 @@ func _physics_process(delta: float) -> void:
 	_update_animasi()
 
 func _gerak_manual() -> void:
-	if Input.is_action_just_pressed("stay"):
-		stay_mode = not stay_mode
-		
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+#	if Input.is_action_just_pressed("stay"):
+#		stay_mode = not stay_mode
+
+	if Input.is_action_just_pressed("lompat") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
 	var direction := Input.get_axis("ui_left", "ui_right")
@@ -45,13 +66,13 @@ func _gerak_manual() -> void:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		
+
 	if Input.is_action_just_pressed("dar") and not punch:
 		punch = true
 		anim.play("hit")
 		await get_tree().create_timer(0.45).timeout
 		punch = false
-		
+
 func _gerak_mengikuti() -> void:
 	if target_follow == null:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -59,10 +80,10 @@ func _gerak_mengikuti() -> void:
 
 	var jarak_x := target_follow.global_position.x - global_position.x
 	var jarak_total := global_position.distance_to(target_follow.global_position)
-	
+
 	if stay_mode:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		if jarak_total <= MAX_DISTANCE:
+		if jarak_total <= MAX_STAY:
 			return
 		stay_mode = false
 
@@ -71,6 +92,12 @@ func _gerak_mengikuti() -> void:
 		global_position = target_follow.global_position + Vector2(-sign(jarak_x) * 30.0, -10.0)
 		velocity = Vector2.ZERO
 		return
+		
+	if stay_mode:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		if jarak_total <= MAX_DISTANCE:
+			return
+		stay_mode = false
 
 	# Kejar jika jarak horizontal melebihi batas FOLLOW_DISTANCE
 	if abs(jarak_x) > FOLLOW_DISTANCE:
@@ -82,13 +109,11 @@ func _gerak_mengikuti() -> void:
 			velocity.y = JUMP_VELOCITY
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		
-	
 
 func _update_animasi() -> void:
 	if velocity.x != 0.0:
 		anim.flip_h = velocity.x < 0.0
-	if punch or got_hit:
+	if punch or got_hit or is_dead:
 		return
 	if is_on_floor():
 		if velocity.x != 0.0:
@@ -98,19 +123,68 @@ func _update_animasi() -> void:
 	if not is_on_floor():
 		anim.play("jump")
 
+func _punya_group_damage(node: Node) -> bool:
+	for grp in DAMAGE_GROUPS:
+		if node.is_in_group(grp):
+			return true
+	return false
+
+func _coba_kena_damage(sumber: Node, amount: int = 1) -> void:
+	if is_dead or is_invulnerable:
+		return
+	if not _punya_group_damage(sumber):
+		return
+
+	hp = max(hp - amount, 0)
+	hp_changed.emit(hp, max_hp)
+
+	if hp <= 0:
+		_mati()
+		return
+
+	is_invulnerable = true
+	got_hit = true
+	anim.play("got")
+	_blink_invuln()
+	await get_tree().create_timer(invuln_time).timeout
+	got_hit = false
+	is_invulnerable = false
+
+func _blink_invuln() -> void:
+	var tween := create_tween()
+	tween.set_loops(4)
+	tween.tween_property(self, "modulate:a", 0.35, 0.08)
+	tween.tween_property(self, "modulate:a", 1.0, 0.08)
+
+func _mati() -> void:
+	if is_dead:
+		return
+	is_dead = true
+	velocity = Vector2.ZERO
+	died.emit()
+	await Diesign.munculkan(0.5)
+	get_tree().call_deferred("reload_current_scene")
+
 func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("die"):
-		await Diesign.munculkan(0.5)
-		get_tree().call_deferred("reload_current_scene")
-	if area.is_in_group("grass"):
-		got_hit = true
-		if area.has_method("animasi"):
-			area.animasi()
-		anim.play("got")
-		await get_tree().create_timer(0.5).timeout
-		got_hit = false
+		hp = 0
+		hp_changed.emit(hp, max_hp)
+		_mati()
+		return
+
+	if area.is_in_group("grass") and area.has_method("animasi"):
+		area.animasi()
+
+	_coba_kena_damage(area, 1)
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("hantu"):
 		if body.has_method("punchd"):
 			body.punchd()
+
+	_coba_kena_damage(body)
+
+func set_active(active: bool) -> void:
+	is_active = active
+	if is_active:
+		stay_mode = false

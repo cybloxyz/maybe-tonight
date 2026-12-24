@@ -4,6 +4,8 @@ extends Node2D
 @onready var player2: CharacterBody2D = $Player2
 @onready var camera: Camera2D = $Camera2D
 
+const DIALOG_OTOMATIS = preload("res://dialogue/init.dialogue")
+
 var active_index: int = 0
 
 func _ready() -> void:
@@ -11,6 +13,8 @@ func _ready() -> void:
 	player1.target_follow = player2
 	player2.target_follow = player1
 	_set_karakter_aktif(0)
+	
+	DialogueManager.show_dialogue_balloon(DIALOG_OTOMATIS, "start")
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ganti_karakter"):
@@ -22,5 +26,5 @@ func _process(delta: float) -> void:
 	camera.global_position = camera.global_position.lerp(target_cam.global_position, 10.0 * delta)
 
 func _set_karakter_aktif(index: int) -> void:
-	player1.is_active = (index == 0)
-	player2.is_active = (index == 1)
+	player1.set_active(index == 0)
+	player2.set_active(index == 1)

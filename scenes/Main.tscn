@@ -64,7 +64,6 @@ position = Vector2(787, 582)
 shape = SubResource("RectangleShape2D_pui1t")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1642864863]
-visible = false
 color = Color(0.17641911, 0.17641908, 0.17641908, 1)
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1241743144]

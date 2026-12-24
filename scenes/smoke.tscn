@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://u1ixq21vw46c"]
+
+[ext_resource type="Texture2D" uid="uid://bie8thws588yb" path="res://assets/smoke..png" id="1_acmqr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx0m8"]
+atlas = ExtResource("1_acmqr")
+region = Rect2(0, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4cvb"]
+atlas = ExtResource("1_acmqr")
+region = Rect2(1024, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_by7rd"]
+atlas = ExtResource("1_acmqr")
+region = Rect2(2048, 0, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rms5f"]
+atlas = ExtResource("1_acmqr")
+region = Rect2(0, 1024, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n3n76"]
+atlas = ExtResource("1_acmqr")
+region = Rect2(1024, 1024, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j7epj"]
+atlas = ExtResource("1_acmqr")
+region = Rect2(2048, 1024, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmh0c"]
+atlas = ExtResource("1_acmqr")
+region = Rect2(0, 2048, 1024, 1024)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr43f"]
+atlas = ExtResource("1_acmqr")
+region = Rect2(1024, 2048, 1024, 1024)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pui1t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx0m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rx0m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4cvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_by7rd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rms5f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n3n76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j7epj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmh0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr43f")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
+[node name="Smoke" type="Area2D" unique_id=1720842398]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1388128093]
+sprite_frames = SubResource("SpriteFrames_pui1t")
+frame = 8
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1892753357]
