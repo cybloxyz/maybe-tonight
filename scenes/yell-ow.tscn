@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://vd1lidkhl2jq" path="res://assets/hit.png" id="2_y3nc2"]
 [ext_resource type="Texture2D" uid="uid://b7h1wb2i633sr" path="res://assets/jump.png" id="3_varcy"]
 [ext_resource type="Texture2D" uid="uid://doyacg05jflo7" path="res://assets/interact.png" id="5_epcm0"]
+[ext_resource type="Texture2D" uid="uid://cwqedy7k6eq4u" path="res://assets/tiny-speech-indicators/speech_bubble_animation-11x11.png" id="8_epcm0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g6khy"]
 atlas = ExtResource("2_y3nc2")
@@ -246,6 +247,63 @@ height = 24.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_qkxju"]
 radius = 13.038404
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cn7ik"]
+atlas = ExtResource("8_epcm0")
+region = Rect2(11, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dfc4"]
+atlas = ExtResource("8_epcm0")
+region = Rect2(22, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rw71k"]
+atlas = ExtResource("8_epcm0")
+region = Rect2(33, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjuoe"]
+atlas = ExtResource("8_epcm0")
+region = Rect2(44, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipl1q"]
+atlas = ExtResource("8_epcm0")
+region = Rect2(55, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rvsg"]
+atlas = ExtResource("8_epcm0")
+region = Rect2(66, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ac5g"]
+atlas = ExtResource("8_epcm0")
+region = Rect2(77, 0, 11, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pui1t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cn7ik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dfc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rw71k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjuoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipl1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rvsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ac5g")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=2146705839 groups=["player"]]
 script = ExtResource("1_jouer")
 
@@ -272,6 +330,12 @@ polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
 position = Vector2(0, -12)
 color = Color(0, 0.7411765, 0.30588236, 1)
 polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1426368414]
+position = Vector2(12, -12)
+sprite_frames = SubResource("SpriteFrames_pui1t")
+frame = 6
+frame_progress = 1.0
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

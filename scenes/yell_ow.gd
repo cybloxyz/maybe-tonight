@@ -12,10 +12,13 @@ const DAMAGE_GROUPS: Array[String] = ["enemy", "grass", "danger"] # Hapus/tambah
 
 @export var max_hp: int = 3
 @export var invuln_time: float = 0.8
+@export var speaker_names: Array[String] = ["Yellow", "Yell-ow"]
 
+@onready var speech: AnimatedSprite2D = $AnimatedSprite2D2
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var indikator: Polygon2D = $Indikator
 @onready var indikator2: Polygon2D = $Indikator2
+
 
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
@@ -24,12 +27,14 @@ var punch: bool = false
 var got_hit: bool = false
 var is_invulnerable: bool = false
 var is_dead: bool = false
+var is_talking: bool = false
 var hp: int
 
 func _ready() -> void:
 	hp = max_hp
 	hp_changed.emit(hp, max_hp)
 	CahayaGlobal.gelap_menyiksa.connect(_on_gelap_menyiksa)
+	CahayaGlobal.daftarkan_pembicara(self, speaker_names)
 	
 func _on_gelap_menyiksa() -> void:
 	if not CahayaGlobal.modulate_aktif:
@@ -220,3 +225,28 @@ func set_active(active: bool) -> void:
 	is_active = active
 	if is_active:
 		stay_mode = false
+
+func set_talking(active: bool) -> void:
+	if is_dead or not CahayaGlobal.dialog_aktif:
+		active = false
+
+	is_talking = active
+	if speech == null:
+		return
+
+	speech.visible = active
+	if active:
+		speech.play("default")
+	else:
+		speech.stop()
+
+func matches_speaker(speaker_name: String) -> bool:
+	var bersih := speaker_name.strip_edges().to_lower()
+	if bersih == "":
+		return false
+	if str(name).to_lower() == bersih:
+		return true
+	for alias in speaker_names:
+		if alias.strip_edges().to_lower() == bersih:
+			return true
+	return false

@@ -9,12 +9,13 @@ const DIALOG_OTOMATIS = preload("res://dialogue/init.dialogue")
 var active_index: int = 0
 
 func _ready() -> void:
+	CahayaGlobal.reset_cahaya()
 	# Saling menargetkan satu sama lain
 	player1.target_follow = player2
 	player2.target_follow = player1
 	buka_dialog(DIALOG_OTOMATIS, "start")
 	_set_karakter_aktif(0)
-	
+
 func buka_dialog(resource: Resource, title: String = "start") -> void:
 	CahayaGlobal.set_dialog_aktif(true)
 	var balloon := DialogueManager.show_dialogue_balloon(resource, title)

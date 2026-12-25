@@ -17,8 +17,91 @@ var energi: float = 20.0
 var aktif: bool = true
 var sudah_penuh: bool = false
 var dialog_aktif: bool = false
-var _timer_hit_gelap: float = 0.0
 var modulate_aktif: bool = true
+
+var _timer_hit_gelap: float = 0.0
+var _speaker_map: Dictionary = {} # String (lowercase) -> Node
+
+func _ready() -> void:
+	_hubungkan_dialogue_manager.call_deferred()
+	reset_cahaya(energi_awal)
+
+func _hubungkan_dialogue_manager() -> void:
+	if not DialogueManager.got_dialogue.is_connected(_on_got_dialogue):
+		DialogueManager.got_dialogue.connect(_on_got_dialogue)
+	if not DialogueManager.dialogue_ended.is_connected(_on_dialogue_ended):
+		DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	print("DialogueManager tersambung")
+
+func _on_got_dialogue(line: Variant) -> void:
+	set_dialog_aktif(true)
+	var pembicara := ""
+	if line != null and ("character" in line):
+		pembicara = str(line.character)
+	_update_speech_karakter(pembicara)
+
+func _on_dialogue_ended(_resource: Variant) -> void:
+	set_dialog_aktif(false)
+
+func daftarkan_pembicara(node: Node, aliases: Array[String] = []) -> void:
+	if node == null:
+		return
+	var nama_keys: Array[String] = [str(node.name).to_lower()]
+	for a in aliases:
+		var bersih := a.strip_edges().to_lower()
+		if bersih != "" and not nama_keys.has(bersih):
+			nama_keys.append(bersih)
+	for k in nama_keys:
+		_speaker_map[k] = node
+
+func bersihkan_pembicara_hilang() -> void:
+	var hapus: Array[String] = []
+	for k in _speaker_map.keys():
+		var n = _speaker_map[k]
+		if n == null or not is_instance_valid(n) or not n.is_inside_tree():
+			hapus.append(k)
+	for k in hapus:
+		_speaker_map.erase(k)
+
+func _update_speech_karakter(pembicara: String) -> void:
+	if not is_inside_tree():
+		return
+	bersihkan_pembicara_hilang()
+	var root := get_tree().current_scene
+	if root == null:
+		return
+
+	if not dialog_aktif:
+		_matikan_semua_speech_rekursif(root)
+		return
+
+	var key := pembicara.strip_edges().to_lower()
+	var target: Node = null
+
+	if key != "" and _speaker_map.has(key):
+		var kandidat = _speaker_map[key]
+		if is_instance_valid(kandidat) and kandidat.is_inside_tree():
+			target = kandidat
+
+	_apply_speech_rekursif(root, key, target)
+
+func _matikan_semua_speech_rekursif(node: Node) -> void:
+	if node.has_method("set_talking"):
+		node.call("set_talking", false)
+	for child in node.get_children():
+		_matikan_semua_speech_rekursif(child)
+
+func _apply_speech_rekursif(node: Node, key: String, target: Node) -> void:
+	if node.has_method("set_talking"):
+		var nyala := false
+		if target != null:
+			nyala = (node == target)
+		elif key != "" and node.has_method("matches_speaker"):
+			nyala = bool(node.call("matches_speaker", key))
+		node.call("set_talking", nyala)
+
+	for child in node.get_children():
+		_apply_speech_rekursif(child, key, target)
 
 func set_modulate_aktif(aktif_modulate: bool) -> void:
 	var berubah := modulate_aktif != aktif_modulate
@@ -30,9 +113,8 @@ func set_modulate_aktif(aktif_modulate: bool) -> void:
 
 func set_dialog_aktif(aktif_dialog: bool) -> void:
 	dialog_aktif = aktif_dialog
-
-func _ready() -> void:
-	reset_cahaya(energi_awal)
+	if not dialog_aktif:
+		_update_speech_karakter("")
 
 func reset_cahaya(nilai_awal: float = -1.0) -> void:
 	sudah_penuh = false
@@ -41,9 +123,10 @@ func reset_cahaya(nilai_awal: float = -1.0) -> void:
 	_timer_hit_gelap = 0.0
 	energi = clampf(energi_awal if nilai_awal < 0.0 else nilai_awal, 0.0, max_energi)
 	cahaya_berubah.emit(energi, max_energi)
+	_update_speech_karakter("")
 
 func _process(delta: float) -> void:
-	if not aktif or sudah_penuh or dialog_aktif:
+	if not aktif or sudah_penuh or dialog_aktif or not modulate_aktif:
 		return
 
 	energi = maxf(energi - laju_turun_per_detik * delta, 0.0)

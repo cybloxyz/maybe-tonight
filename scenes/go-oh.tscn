@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://s3mjnmieihk0" path="res://scenes/go_oh.gd" id="1_h1q7y"]
 [ext_resource type="Texture2D" uid="uid://e43y6hpodeby" path="res://assets/Ghost_Download/000.png" id="2_h1q7y"]
+[ext_resource type="Texture2D" uid="uid://cwqedy7k6eq4u" path="res://assets/tiny-speech-indicators/speech_bubble_animation-11x11.png" id="3_h1q7y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_it1h1"]
 atlas = ExtResource("2_h1q7y")
@@ -274,14 +275,73 @@ fill_to = Vector2(0.8, 0)
 radius = 3.0
 height = 28.0
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cn7ik"]
+atlas = ExtResource("3_h1q7y")
+region = Rect2(11, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dfc4"]
+atlas = ExtResource("3_h1q7y")
+region = Rect2(22, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rw71k"]
+atlas = ExtResource("3_h1q7y")
+region = Rect2(33, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hjuoe"]
+atlas = ExtResource("3_h1q7y")
+region = Rect2(44, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipl1q"]
+atlas = ExtResource("3_h1q7y")
+region = Rect2(55, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rvsg"]
+atlas = ExtResource("3_h1q7y")
+region = Rect2(66, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ac5g"]
+atlas = ExtResource("3_h1q7y")
+region = Rect2(77, 0, 11, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4j2ap"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cn7ik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6dfc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rw71k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hjuoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipl1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rvsg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ac5g")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 12.0
+}]
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=225356616 groups=["hantu"]]
 script = ExtResource("1_h1q7y")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2141763827]
-self_modulate = Color(1, 1, 1, 0.38039216)
+self_modulate = Color(1, 1, 1, 0.34509805)
 position = Vector2(0, -4)
 sprite_frames = SubResource("SpriteFrames_qkxju")
 animation = &"vanish"
+frame = 12
+frame_progress = 1.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=544053077]
 collision_mask = 5
@@ -306,6 +366,12 @@ polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
 position = Vector2(0, -12)
 color = Color(0, 0.7411765, 0.30588236, 1)
 polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1004903604]
+position = Vector2(8, -16)
+sprite_frames = SubResource("SpriteFrames_4j2ap")
+frame = 6
+frame_progress = 1.0
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

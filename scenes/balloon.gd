@@ -48,6 +48,7 @@ var dialogue_line: DialogueLine:
 			if owner == null:
 				queue_free()
 			else:
+				CahayaGlobal.set_dialog_aktif(false)
 				hide()
 	get:
 		return dialogue_line
@@ -126,6 +127,7 @@ func start(with_dialogue_resource: DialogueResource = null, cue: String = "", ex
 
 ## Apply any changes to the balloon given a new [DialogueLine].
 func apply_dialogue_line() -> void:
+	CahayaGlobal._on_got_dialogue(dialogue_line)
 	mutation_cooldown.stop()
 
 	progress.hide()
@@ -136,6 +138,9 @@ func apply_dialogue_line() -> void:
 	character_label.visible = not dialogue_line.character.is_empty()
 	character_label.text = tr(dialogue_line.character, "dialogue")
 	character_label.text = tr(dialogue_line.character, "dialogue")
+	CahayaGlobal.set_dialog_aktif(true)
+	CahayaGlobal._update_speech_karakter(dialogue_line.character)
+
 	var portrait_path: String = "res://characters/%s/portrait.png" % dialogue_line.character
 	if ResourceLoader.exists(portrait_path):
 		portrait.texture = load(portrait_path)

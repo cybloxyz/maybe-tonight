@@ -52,6 +52,7 @@ limit_bottom = 650
 position = Vector2(76, 580)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
+max_hp = 5
 
 [node name="Player2" parent="." unique_id=225356616 groups=["player"] instance=ExtResource("3_0bbpv")]
 position = Vector2(47, 602)

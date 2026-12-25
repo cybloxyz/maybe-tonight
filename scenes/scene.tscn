@@ -119,6 +119,7 @@ position = Vector2(528, 339)
 position = Vector2(34, 124.99999)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
+speaker_names = Array[String](["Yell-o"])
 
 [node name="grass2" parent="." unique_id=193448961 instance=ExtResource("8_7182s")]
 position = Vector2(488, 339)
@@ -143,7 +144,6 @@ position = Vector2(625, 331)
 portal = NodePath("../portal")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=444661444 groups=["gelap"]]
-visible = false
 color = Color(0.10747974, 0.10747973, 0.107479684, 1)
 script = ExtResource("11_dqloj")
 warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)

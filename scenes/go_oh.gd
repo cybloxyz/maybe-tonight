@@ -12,10 +12,12 @@ const CAHAYA_SCENE = preload("res://scenes/cahaya_peluru.tscn")
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var indikator: Polygon2D = get_node_or_null("Indikator")
 @onready var indikator2: Polygon2D = $Indikator2
+@onready var speech: AnimatedSprite2D = $AnimatedSprite2D2
 
 @export var cahaya_bar: ProgressBar
 @export var radius_suar_hantu: float = 140.0
 @export var skeleton: bool = false
+@export var speaker_names: Array[String] = ["Ghost", "Go-ow"]
 
 
 var is_active: bool = false
@@ -27,7 +29,11 @@ var _last_accept_time_sec: float = -10.0
 var _tog_aktif: Area2D = null
 var _killed: Area2D = null
 var jumlah_tembak: float = 0.0
+var is_talking: bool = false
+var is_dead: bool = false
 
+func _ready() -> void:
+	CahayaGlobal.daftarkan_pembicara(self, speaker_names)
 
 func _physics_process(delta: float) -> void:
 	if indikator != null:
@@ -224,3 +230,28 @@ func _beri_suar_ke_hantu() -> void:
 		if hantu is Node2D and global_position.distance_to(hantu.global_position) <= 140.0:
 			CahayaGlobal.tambah_suar_hantu()
 			break
+
+func set_talking(active: bool) -> void:
+	if is_dead or not CahayaGlobal.dialog_aktif:
+		active = false
+
+	is_talking = active
+	if speech == null:
+		return
+
+	speech.visible = active
+	if active:
+		speech.play("default")
+	else:
+		speech.stop()
+
+func matches_speaker(speaker_name: String) -> bool:
+	var bersih := speaker_name.strip_edges().to_lower()
+	if bersih == "":
+		return false
+	if str(name).to_lower() == bersih:
+		return true
+	for alias in speaker_names:
+		if alias.strip_edges().to_lower() == bersih:
+			return true
+	return false

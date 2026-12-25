@@ -22,6 +22,11 @@ func _ready() -> void:
 	# Coba hubungkan otomatis ke player yang ada di scene aktif
 	call_deferred("_hubungkan_ke_player")
 
+func _process(_delta: float) -> void:
+	# Kalau player lama sudah hilang, cari player yang baru
+	if not is_instance_valid(_target_player):
+		_hubungkan_ke_player()
+		
 func _siapkan_fill_style() -> void:
 	var sb := get_theme_stylebox("fill")
 	if sb is StyleBoxFlat:
