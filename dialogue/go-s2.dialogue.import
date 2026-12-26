@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bwmaw4kvjwee8"
+path="res://.godot/imported/go-s2.dialogue-c37603c6e9e4a9c5218920314f81e438.tres"
+
+[deps]
+
+source_file="res://dialogue/go-s2.dialogue"
+dest_files=["res://.godot/imported/go-s2.dialogue-c37603c6e9e4a9c5218920314f81e438.tres"]
+
+[params]
+
+defaults=true

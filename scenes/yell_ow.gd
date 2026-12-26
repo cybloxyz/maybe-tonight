@@ -5,7 +5,7 @@ signal died
 
 const SPEED = 200.0
 const JUMP_VELOCITY = -320.0
-const FOLLOW_DISTANCE = 80.0  # Jarak maksimal sebelum karakter kedua mulai mengejar
+const FOLLOW_DISTANCE = 60.0  # Jarak maksimal sebelum karakter kedua mulai mengejar
 const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
 const MAX_STAY = 500.0
 const DAMAGE_GROUPS: Array[String] = ["enemy", "grass", "danger"] # Hapus/tambah group sesuai kebutuhan
@@ -108,6 +108,11 @@ func _gerak_manual() -> void:
 		anim.play("hit")
 		await get_tree().create_timer(0.45).timeout
 		punch = false
+
+func set_stay_mode(aktif: bool) -> void:
+	stay_mode = aktif
+	if aktif:
+		velocity.x = 0.0
 
 func _gerak_mengikuti() -> void:
 	if target_follow == null:
@@ -213,6 +218,12 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		
 
 	_coba_kena_damage(area, 1)
+	
+	if area.is_in_group("trigger"):
+		if area.get("file_dialog") != null:
+			DialogueManager.show_dialogue_balloon(area.file_dialog, area.judul_dialog)
+		else:
+			return
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("hantu"):

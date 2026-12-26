@@ -48,6 +48,7 @@ tog=""
 light=""
 gelap=""
 danger=""
+trigger=""
 
 [input]
 
@@ -84,7 +85,7 @@ lompat={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogue/init.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogue/init.dialogue", "res://dialogue/scene2.dialogue", "res://dialogue/go-s2.dialogue", "res://dialogue/yel-s2.dialogue")
 
 [physics]
 

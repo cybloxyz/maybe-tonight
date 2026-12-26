@@ -144,6 +144,7 @@ position = Vector2(625, 331)
 portal = NodePath("../portal")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=444661444 groups=["gelap"]]
+visible = false
 color = Color(0.10747974, 0.10747973, 0.107479684, 1)
 script = ExtResource("11_dqloj")
 warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)

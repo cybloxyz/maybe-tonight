@@ -332,6 +332,7 @@ color = Color(0, 0.7411765, 0.30588236, 1)
 polygon = PackedVector2Array(-5, -6, 5, -6, 0, 0)
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1426368414]
+visible = false
 position = Vector2(12, -12)
 sprite_frames = SubResource("SpriteFrames_pui1t")
 frame = 6

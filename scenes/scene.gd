@@ -9,7 +9,7 @@ const DIALOG_OTOMATIS = preload("res://dialogue/init.dialogue")
 var active_index: int = 0
 
 func _ready() -> void:
-	CahayaGlobal.reset_cahaya()
+	
 	# Saling menargetkan satu sama lain
 	player1.target_follow = player2
 	player2.target_follow = player1

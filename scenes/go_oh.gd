@@ -5,7 +5,7 @@ const JUMP_VELOCITY = -320.0
 const FLOAT_SPEED = 140.0
 const FLOAT_DAMPING = 8.0
 const DOUBLE_TAP_WINDOW = 0.28
-const FOLLOW_DISTANCE = 45.0 # Jarak maksimal sebelum karakter kedua mulai mengejar
+const FOLLOW_DISTANCE = 60.0 # Jarak maksimal sebelum karakter kedua mulai mengejar
 const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
 const CAHAYA_SCENE = preload("res://scenes/cahaya_peluru.tscn")
 
@@ -138,6 +138,11 @@ func _tembak_cahaya(mode_suar: bool) -> void:
 
 	get_parent().add_child(peluru)
 
+func set_stay_mode(aktif: bool) -> void:
+	stay_mode = aktif
+	if aktif:
+		velocity.x = 0.0
+		
 func _gerak_mengikuti() -> void:
 	if target_follow == null:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
@@ -195,6 +200,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		global_position = target_follow.global_position + Vector2(-25.0, -20.0)
 	if area.is_in_group("tog"):
 		_tog_aktif = area
+	if area.is_in_group("trigger"):
+		if area.get("file_dialog2") != null:
+			DialogueManager.show_dialogue_balloon(area.file_dialog2, area.judul_dialog)
+		else:
+			return
 #	if area.is_in_group("danger"):
 #		if is_active and Input.is_action_just_pressed("tembak_suar"):
 #			jumlah_tembak += 1
