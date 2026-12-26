@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://ha8b2jv4jfki" path="res://scenes/trigger.gd" id="7_qo03w"]
 [ext_resource type="Resource" uid="uid://bl5rx4lauuoq4" path="res://dialogue/torchs2.dialogue" id="8_8egj7"]
 [ext_resource type="Resource" uid="uid://d35usnt3i84fd" path="res://dialogue/yel-s2.dialogue" id="8_ul8a6"]
+[ext_resource type="SpriteFrames" uid="uid://bogbctl7dnxia" path="res://tress/smoke.tres" id="9_4xuhb"]
 [ext_resource type="Resource" uid="uid://bwmaw4kvjwee8" path="res://dialogue/go-s2.dialogue" id="9_41217"]
 [ext_resource type="PackedScene" uid="uid://bpspgf0850w7r" path="res://scenes/yell-ow.tscn" id="9_i44rj"]
 [ext_resource type="PackedScene" uid="uid://y5hvtupixcch" path="res://scenes/torch.tscn" id="11_a3h35"]
@@ -98,16 +99,23 @@ color = Color(0.10747974, 0.10747973, 0.107479684, 1)
 script = ExtResource("11_unm0y")
 warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)
 
-[node name="Torch" parent="." unique_id=1655693754 node_paths=PackedStringArray("light") groups=["torch"] instance=ExtResource("11_a3h35")]
+[node name="Torch" parent="." unique_id=1655693754 node_paths=PackedStringArray("smoke", "light") groups=["torch"] instance=ExtResource("11_a3h35")]
 position = Vector2(734, 443)
 script = ExtResource("12_a3h35")
+smoke = NodePath("AnimatedSprite2D3")
 light = NodePath("PointLight2D3")
 file_dialog = ExtResource("8_8egj7")
 
 [node name="PointLight2D3" type="PointLight2D" parent="Torch" unique_id=1262397745]
 energy = 1.87
 texture = SubResource("GradientTexture2D_pui1t")
-texture_scale = 50.0
+texture_scale = 13.37
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="Torch" unique_id=1643326779]
+visible = false
+position = Vector2(1.9999999, -5)
+scale = Vector2(0.04, 0.04)
+sprite_frames = ExtResource("9_4xuhb")
 
 [node name="Player2" parent="." unique_id=225356616 groups=["player"] instance=ExtResource("5_bt1fo")]
 position = Vector2(13, 94)

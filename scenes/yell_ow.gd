@@ -107,6 +107,11 @@ func _gerak_manual() -> void:
 	if Input.is_action_just_pressed("dar") and not punch:
 		punch = true
 		anim.play("hit")
+		
+		for area in $Area2D.get_overlapping_areas():
+			if area.has_method("hentikan_torch"):
+				area.hentikan_torch()
+				
 		await get_tree().create_timer(0.45).timeout
 		punch = false
 
@@ -212,6 +217,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 	if area.is_in_group("grass") and area.has_method("animasi"):
 		area.animasi()
+		
+	if area.is_in_group("torch"):
+		if Input.is_action_just_pressed("dar"):
+			if area.has_method("hentikan_torch"):
+				area.hentikan_torch()
 
 	_coba_kena_damage(area, 1)
 	

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://y5hvtupixcch"]
 
 [ext_resource type="Texture2D" uid="uid://c0gvpb6kghs8s" path="res://assets/animated-props-free-sample/torch/torch_sheet@4x-export.png" id="1_my26j"]
+[ext_resource type="SpriteFrames" uid="uid://bogbctl7dnxia" path="res://tress/smoke.tres" id="2_my26j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ndh0a"]
 atlas = ExtResource("1_my26j")
@@ -171,7 +172,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qkxju"]
-size = Vector2(355.625, 36)
+size = Vector2(38.625, 36)
 
 [node name="Area2D" type="Area2D" unique_id=1655693754]
 
@@ -180,8 +181,13 @@ position = Vector2(0, -3)
 scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_pui1t")
 animation = &"idle"
-frame_progress = 0.79613876
+frame_progress = 0.8667637
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733545546]
-position = Vector2(-163.1875, -3)
+position = Vector2(-4.6875, -3)
 shape = SubResource("RectangleShape2D_qkxju")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1343656758]
+position = Vector2(1.9999999, -5)
+scale = Vector2(0.04, 0.04)
+sprite_frames = ExtResource("2_my26j")

@@ -3,6 +3,7 @@ extends Area2D
 signal dimatikan
 
 @onready var torch: AnimatedSprite2D = $AnimatedSprite2D
+@export var smoke: AnimatedSprite2D 
 @export var light: PointLight2D
 @export var file_dialog: DialogueResource
 @export var awal_dialog: String = "start"
@@ -16,7 +17,6 @@ func _ready() -> void:
 	body_entered.connect(_cek_peluru)
 
 func _cek_peluru(node: Node) -> void:
-	# Peluru dikenali dari variabel is_suar
 	var peluru := node if "is_suar" in node else node.get_parent()
 	if "is_suar" in peluru:
 		peluru.queue_free()
@@ -32,4 +32,10 @@ func matikan_torch() -> void:
 		light.visible = false
 	dimatikan.emit()
 	DialogueManager.show_dialogue_balloon(file_dialog, awal_dialog)
+	
+func hentikan_torch() -> void:
+	if smoke != null:
+		smoke.visible = true
+		if smoke.sprite_frames != null and smoke.sprite_frames.has_animation("default"):
+			smoke.play("default")
 	
