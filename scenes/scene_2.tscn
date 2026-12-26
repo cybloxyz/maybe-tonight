@@ -42,24 +42,11 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(700, 433)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Camera2D:zoom")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(4, 4)]
+"values": [Vector2(740, 433)]
 }
 
 [sub_resource type="Animation" id="Animation_8egj7"]
 resource_name = "see"
-length = 1.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -67,22 +54,10 @@ tracks/0/path = NodePath("Camera2D:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1.5),
+"times": PackedFloat32Array(0, 0.47, 1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(17.000008, 432.99997), Vector2(700, 433), Vector2(700, 433)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Camera2D:zoom")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.49, 1.5),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(3.5, 3.5), Vector2(4, 4), Vector2(4, 4)]
+"values": [Vector2(17, 432.99997), Vector2(740, 433), Vector2(740, 433)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4xuhb"]
@@ -90,6 +65,9 @@ _data = {
 &"RESET": SubResource("Animation_a3h35"),
 &"see": SubResource("Animation_8egj7")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a3h35"]
+size = Vector2(130, 743)
 
 [node name="scene2" type="Node2D" unique_id=939608295]
 script = ExtResource("1_mejfh")
@@ -115,6 +93,7 @@ tile_map_data = PackedByteArray("AAAHAB0AAQAHAAAAAAAIAB0AAQAHAAAAAAAJAB0AAQAHAAA
 tile_set = ExtResource("4_nb8vq")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1350497300 groups=["gelap"]]
+visible = false
 color = Color(0.10747974, 0.10747973, 0.107479684, 1)
 script = ExtResource("11_unm0y")
 warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)
@@ -131,13 +110,13 @@ collision_layer = 2
 speaker_names = Array[String](["Yell-o"])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1696502939]
-position = Vector2(700, 433)
+position = Vector2(740, 433)
 scale = Vector2(0.99999994, 0.99999994)
-zoom = Vector2(4, 4)
+zoom = Vector2(3.5, 3.5)
 limit_left = 0
-limit_top = 0
-limit_right = 1150
-limit_bottom = 700
+limit_top = 3
+limit_right = 1170
+limit_bottom = 703
 limit_smoothed = true
 
 [node name="batashantu" type="StaticBody2D" parent="." unique_id=793510342]
@@ -169,3 +148,20 @@ texture_scale = 41.6
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1933723562]
 libraries/ = SubResource("AnimationLibrary_4xuhb")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1856689864]
+collision_layer = 5
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1482643616]
+position = Vector2(-64, 361.5)
+shape = SubResource("RectangleShape2D_a3h35")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1782151859]
+position = Vector2(1291, -3)
+collision_layer = 5
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=109835308]
+position = Vector2(-64, 361.5)
+shape = SubResource("RectangleShape2D_a3h35")

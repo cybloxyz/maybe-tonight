@@ -29,6 +29,11 @@ var is_invulnerable: bool = false
 var is_dead: bool = false
 var is_talking: bool = false
 var hp: int
+var terkunci: bool = false # true setelah kena trigger
+
+func kunci_diam() -> void:
+	terkunci = true
+	stay_mode = true
 
 func _ready() -> void:
 	hp = max_hp
@@ -66,12 +71,11 @@ func _physics_process(delta: float) -> void:
 	if not is_active and Input.is_action_just_pressed("stay"):
 		stay_mode = not stay_mode
 
-	var tampil_stay := (not is_active) and stay_mode
+	var tampil_stay := (not is_active) and (stay_mode or terkunci)
 	if indikator2 != null:
 		indikator2.visible = tampil_stay
 		if tampil_stay:
 			indikator2.position.y = -25.0 + sin(Time.get_ticks_msec() * 0.008) * 2.5
-		
 
 	if indikator != null:
 		indikator.visible = is_active
@@ -91,9 +95,6 @@ func _physics_process(delta: float) -> void:
 	_update_animasi()
 
 func _gerak_manual() -> void:
-#	if Input.is_action_just_pressed("stay"):
-#		stay_mode = not stay_mode
-
 	if Input.is_action_just_pressed("lompat") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
@@ -115,7 +116,9 @@ func set_stay_mode(aktif: bool) -> void:
 		velocity.x = 0.0
 
 func _gerak_mengikuti() -> void:
-	if target_follow == null:
+	# Kena trigger: diam, tidak mengejar dan tidak teleport
+	# Harus dicek paling atas
+	if terkunci or target_follow == null:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		return
 
@@ -133,12 +136,6 @@ func _gerak_mengikuti() -> void:
 		global_position = target_follow.global_position + Vector2(-sign(jarak_x) * 30.0, -10.0)
 		velocity = Vector2.ZERO
 		return
-		
-	if stay_mode:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		if jarak_total <= MAX_DISTANCE:
-			return
-		stay_mode = false
 
 	# Kejar jika jarak horizontal melebihi batas FOLLOW_DISTANCE
 	if abs(jarak_x) > FOLLOW_DISTANCE:
@@ -215,15 +212,13 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 	if area.is_in_group("grass") and area.has_method("animasi"):
 		area.animasi()
-		
 
 	_coba_kena_damage(area, 1)
 	
 	if area.is_in_group("trigger"):
+		kunci_diam()
 		if area.get("file_dialog") != null:
 			DialogueManager.show_dialogue_balloon(area.file_dialog, area.judul_dialog)
-		else:
-			return
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("hantu"):

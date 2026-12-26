@@ -15,6 +15,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player1" and not sudah_dipicu:
 		sudah_dipicu = true
+		body.kunci_diam()
 
 		if file_dialog != null:
 			DialogueManager.show_dialogue_balloon(file_dialog, judul_dialog)

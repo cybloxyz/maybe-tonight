@@ -27,8 +27,11 @@ func buka_dialog(resource: Resource, title: String = "start") -> void:
 	var balloon := DialogueManager.show_dialogue_balloon(resource, title)
 	if balloon != null:
 		await balloon.tree_exited
+		CahayaGlobal.cutscene_aktif = true
 		await get_tree().create_timer(0.5).timeout
 		anim.play("see")
+		await anim.animation_finished
+		CahayaGlobal.cutscene_aktif = false
 	else:
 		await DialogueManager.dialogue_ended
 	CahayaGlobal.set_dialog_aktif(false)

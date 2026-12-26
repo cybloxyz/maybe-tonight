@@ -18,6 +18,7 @@ var aktif: bool = true
 var sudah_penuh: bool = false
 var dialog_aktif: bool = false
 var modulate_aktif: bool = true
+var cutscene_aktif: bool = false
 
 var _timer_hit_gelap: float = 0.0
 var _speaker_map: Dictionary = {} # String (lowercase) -> Node
@@ -126,7 +127,7 @@ func reset_cahaya(nilai_awal: float = -1.0) -> void:
 	_update_speech_karakter("")
 
 func _process(delta: float) -> void:
-	if not aktif or sudah_penuh or dialog_aktif or not modulate_aktif:
+	if not aktif or sudah_penuh or dialog_aktif or cutscene_aktif or not modulate_aktif:
 		return
 
 	energi = maxf(energi - laju_turun_per_detik * delta, 0.0)
