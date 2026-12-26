@@ -85,7 +85,7 @@ lompat={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://dialogue/init.dialogue", "res://dialogue/scene2.dialogue", "res://dialogue/go-s2.dialogue", "res://dialogue/yel-s2.dialogue")
+locale/translations_pot_files=PackedStringArray("res://dialogue/init.dialogue", "res://dialogue/scene2.dialogue", "res://dialogue/go-s2.dialogue", "res://dialogue/yel-s2.dialogue", "res://dialogue/torchs2.dialogue")
 
 [physics]
 

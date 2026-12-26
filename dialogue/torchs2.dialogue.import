@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bl5rx4lauuoq4"
+path="res://.godot/imported/torchs2.dialogue-64728b38a8adc71b837cbef60cdf50dc.tres"
+
+[deps]
+
+source_file="res://dialogue/torchs2.dialogue"
+dest_files=["res://.godot/imported/torchs2.dialogue-64728b38a8adc71b837cbef60cdf50dc.tres"]
+
+[params]
+
+defaults=true

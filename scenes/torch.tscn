@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://y5hvtupixcch"]
 
 [ext_resource type="Texture2D" uid="uid://c0gvpb6kghs8s" path="res://assets/animated-props-free-sample/torch/torch_sheet@4x-export.png" id="1_my26j"]
-[ext_resource type="Texture2D" uid="uid://cj651cmc66fbs" path="res://assets/animated-props-free-sample/torch/torch_sheet@2x.png" id="2_o2tjn"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ndh0a"]
 atlas = ExtResource("1_my26j")
@@ -43,29 +42,17 @@ region = Rect2(768, 0, 128, 128)
 atlas = ExtResource("1_my26j")
 region = Rect2(384, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_if6sk"]
-atlas = ExtResource("2_o2tjn")
-region = Rect2(0, 0, 64, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4v33"]
+atlas = ExtResource("1_my26j")
+region = Rect2(0, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xugk2"]
-atlas = ExtResource("2_o2tjn")
-region = Rect2(64, 0, 64, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_my26j"]
+atlas = ExtResource("1_my26j")
+region = Rect2(128, 0, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1cq4k"]
-atlas = ExtResource("2_o2tjn")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ldo8"]
-atlas = ExtResource("2_o2tjn")
-region = Rect2(192, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gdit3"]
-atlas = ExtResource("2_o2tjn")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y478w"]
-atlas = ExtResource("2_o2tjn")
-region = Rect2(64, 0, 64, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2tjn"]
+atlas = ExtResource("1_my26j")
+region = Rect2(256, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w6bml"]
 atlas = ExtResource("1_my26j")
@@ -138,22 +125,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_if6sk")
+"texture": SubResource("AtlasTexture_d4v33")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_xugk2")
+"texture": SubResource("AtlasTexture_my26j")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1cq4k")
+"texture": SubResource("AtlasTexture_o2tjn")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8ldo8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gdit3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y478w")
+"texture": SubResource("AtlasTexture_my26j")
 }],
 "loop": 1,
 "name": &"idle",
@@ -190,17 +171,17 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qkxju"]
-size = Vector2(238.25, 60)
+size = Vector2(355.625, 36)
 
 [node name="Area2D" type="Area2D" unique_id=1655693754]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1259219810]
 position = Vector2(0, -3)
+scale = Vector2(0.3, 0.3)
 sprite_frames = SubResource("SpriteFrames_pui1t")
-animation = &"wus"
-frame = 7
-frame_progress = 1.0
+animation = &"idle"
+frame_progress = 0.79613876
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=733545546]
-position = Vector2(-104.875, -4)
+position = Vector2(-163.1875, -3)
 shape = SubResource("RectangleShape2D_qkxju")

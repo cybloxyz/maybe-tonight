@@ -29,6 +29,7 @@ var _last_accept_time_sec: float = -10.0
 var _tog_aktif: Area2D = null
 var _killed: Area2D = null
 var jumlah_tembak: float = 0.0
+var tembak_torch: float = 0.0
 var is_talking: bool = false
 var is_dead: bool = false
 
@@ -205,6 +206,14 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 			DialogueManager.show_dialogue_balloon(area.file_dialog2, area.judul_dialog)
 		else:
 			return
+	if area.is_in_group("torch"):
+		if Input.is_action_just_pressed("tembak") and tembak_torch != 1:
+			tembak_torch += 1
+			if tembak_torch == 1:
+				if area.has_method("matikan_torch"):
+					area.matikan_torch()
+				else:
+					return
 #	if area.is_in_group("danger"):
 #		if is_active and Input.is_action_just_pressed("tembak_suar"):
 #			jumlah_tembak += 1

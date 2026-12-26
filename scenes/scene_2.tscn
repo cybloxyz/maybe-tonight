@@ -6,18 +6,13 @@
 [ext_resource type="TileSet" uid="uid://8jcekbdupwg3" path="res://tress/tiles2.tres" id="4_nb8vq"]
 [ext_resource type="PackedScene" uid="uid://hsremje4gtv7" path="res://scenes/go-oh.tscn" id="5_bt1fo"]
 [ext_resource type="Script" uid="uid://ha8b2jv4jfki" path="res://scenes/trigger.gd" id="7_qo03w"]
+[ext_resource type="Resource" uid="uid://bl5rx4lauuoq4" path="res://dialogue/torchs2.dialogue" id="8_8egj7"]
 [ext_resource type="Resource" uid="uid://d35usnt3i84fd" path="res://dialogue/yel-s2.dialogue" id="8_ul8a6"]
 [ext_resource type="Resource" uid="uid://bwmaw4kvjwee8" path="res://dialogue/go-s2.dialogue" id="9_41217"]
 [ext_resource type="PackedScene" uid="uid://bpspgf0850w7r" path="res://scenes/yell-ow.tscn" id="9_i44rj"]
 [ext_resource type="PackedScene" uid="uid://y5hvtupixcch" path="res://scenes/torch.tscn" id="11_a3h35"]
 [ext_resource type="Script" uid="uid://c1unm123vr2oi" path="res://scenes/canvas_modulate.gd" id="11_unm0y"]
 [ext_resource type="Script" uid="uid://c1s5l835c4vol" path="res://scenes/torch.gd" id="12_a3h35"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_pui1t"]
-size = Vector2(739.25, 19)
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_pui1t"]
-radius = 18.027756
 
 [sub_resource type="Gradient" id="Gradient_a3h35"]
 offsets = PackedFloat32Array(0, 0.6615385)
@@ -29,6 +24,12 @@ width = 128
 height = 128
 fill = 1
 fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pui1t"]
+size = Vector2(739.25, 19)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pui1t"]
+radius = 18.027756
 
 [sub_resource type="Animation" id="Animation_a3h35"]
 length = 0.001
@@ -67,7 +68,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_a3h35"]
-size = Vector2(130, 743)
+size = Vector2(72, 743)
 
 [node name="scene2" type="Node2D" unique_id=939608295]
 script = ExtResource("1_mejfh")
@@ -93,10 +94,20 @@ tile_map_data = PackedByteArray("AAAHAB0AAQAHAAAAAAAIAB0AAQAHAAAAAAAJAB0AAQAHAAA
 tile_set = ExtResource("4_nb8vq")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1350497300 groups=["gelap"]]
-visible = false
 color = Color(0.10747974, 0.10747973, 0.107479684, 1)
 script = ExtResource("11_unm0y")
 warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)
+
+[node name="Torch" parent="." unique_id=1655693754 node_paths=PackedStringArray("light") groups=["torch"] instance=ExtResource("11_a3h35")]
+position = Vector2(734, 443)
+script = ExtResource("12_a3h35")
+light = NodePath("PointLight2D3")
+file_dialog = ExtResource("8_8egj7")
+
+[node name="PointLight2D3" type="PointLight2D" parent="Torch" unique_id=1262397745]
+energy = 1.87
+texture = SubResource("GradientTexture2D_pui1t")
+texture_scale = 50.0
 
 [node name="Player2" parent="." unique_id=225356616 groups=["player"] instance=ExtResource("5_bt1fo")]
 position = Vector2(13, 94)
@@ -136,20 +147,11 @@ file_dialog2 = ExtResource("9_41217")
 position = Vector2(87, 449)
 shape = SubResource("CircleShape2D_pui1t")
 
-[node name="Torch" parent="." unique_id=1655693754 groups=["torch"] instance=ExtResource("11_a3h35")]
-position = Vector2(736, 451)
-scale = Vector2(0.15, 0.15)
-script = ExtResource("12_a3h35")
-
-[node name="PointLight2D3" type="PointLight2D" parent="Torch" unique_id=1262397745]
-energy = 0.62
-texture = SubResource("GradientTexture2D_pui1t")
-texture_scale = 41.6
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1933723562]
 libraries/ = SubResource("AnimationLibrary_4xuhb")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1856689864]
+position = Vector2(34, 5)
 collision_layer = 5
 collision_mask = 5
 
@@ -157,8 +159,17 @@ collision_mask = 5
 position = Vector2(-64, 361.5)
 shape = SubResource("RectangleShape2D_a3h35")
 
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=731308190]
+position = Vector2(861, -5)
+collision_layer = 5
+collision_mask = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=827991677]
+position = Vector2(-93, 361.5)
+shape = SubResource("RectangleShape2D_a3h35")
+
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=1782151859]
-position = Vector2(1291, -3)
+position = Vector2(1243, -5)
 collision_layer = 5
 collision_mask = 5
 

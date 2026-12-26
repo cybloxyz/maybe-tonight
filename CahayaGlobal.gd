@@ -27,6 +27,13 @@ func _ready() -> void:
 	_hubungkan_dialogue_manager.call_deferred()
 	reset_cahaya(energi_awal)
 
+func _ada_torch_menyala() -> bool:
+	for t in get_tree().get_nodes_in_group("torch"):
+		var sprite := t.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
+		if sprite != null and sprite.is_visible_in_tree() and sprite.animation == "idle" and sprite.is_playing():
+			return true
+	return false
+	
 func _hubungkan_dialogue_manager() -> void:
 	if not DialogueManager.got_dialogue.is_connected(_on_got_dialogue):
 		DialogueManager.got_dialogue.connect(_on_got_dialogue)
@@ -128,6 +135,9 @@ func reset_cahaya(nilai_awal: float = -1.0) -> void:
 
 func _process(delta: float) -> void:
 	if not aktif or sudah_penuh or dialog_aktif or cutscene_aktif or not modulate_aktif:
+		return
+		
+	if _ada_torch_menyala():
 		return
 
 	energi = maxf(energi - laju_turun_per_detik * delta, 0.0)

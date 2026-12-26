@@ -3,8 +3,10 @@ extends Node2D
 @onready var player1: CharacterBody2D = $Player1
 @onready var player2: CharacterBody2D = $Player2
 @onready var camera: Camera2D = $Camera2D
-
 @onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var tile1: TileMapLayer = $TileMapLayer
+@onready var tile2: TileMapLayer = $TileMapLayer2
+@onready var tile3: TileMapLayer = $TileMapLayer3
 
 var WAKTU_TUNGGU: float = 1.2
 
@@ -17,6 +19,9 @@ func _ready() -> void:
 	# Saling menargetkan satu sama lain
 	player1.target_follow = player2
 	player2.target_follow = player1
+
+	_atur_tile(false)
+	$Torch.dimatikan.connect(_atur_tile.bind(true), CONNECT_DEFERRED)
 	
 	await get_tree().create_timer(WAKTU_TUNGGU).timeout
 	buka_dialog(DIALOG_OTOMATIS, "start")
@@ -49,3 +54,10 @@ func _process(delta: float) -> void:
 func _set_karakter_aktif(index: int) -> void:
 	player1.set_active(index == 0)
 	player2.set_active(index == 1)
+	
+func _atur_tile(torch_mati: bool) -> void:
+	tile1.visible = not torch_mati
+	tile1.collision_enabled = not torch_mati
+	for t in [tile2, tile3]:
+		t.visible = torch_mati
+		t.collision_enabled = torch_mati
