@@ -188,6 +188,7 @@ position = Vector2(-4.6875, -3)
 shape = SubResource("RectangleShape2D_qkxju")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1343656758]
+visible = false
 position = Vector2(1.9999999, -5)
 scale = Vector2(0.04, 0.04)
 sprite_frames = ExtResource("2_my26j")

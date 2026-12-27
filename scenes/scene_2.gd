@@ -7,6 +7,7 @@ extends Node2D
 @onready var tile1: TileMapLayer = $TileMapLayer
 @onready var tile2: TileMapLayer = $TileMapLayer2
 @onready var tile3: TileMapLayer = $TileMapLayer3
+@onready var tile4: TileMapLayer = $TileMapLayer4
 
 var WAKTU_TUNGGU: float = 1.2
 
@@ -21,7 +22,8 @@ func _ready() -> void:
 	player2.target_follow = player1
 
 	_atur_tile(false)
-	$Torch.dimatikan.connect(_atur_tile.bind(true), CONNECT_DEFERRED)
+	$StaticBody2D4/Torch.dimatikan.connect(_atur_tile.bind(true), CONNECT_DEFERRED)
+	$StaticBody2D4/Torch.hittorch.connect(_atur_tile2.bind(true), CONNECT_DEFERRED)
 	
 	await get_tree().create_timer(WAKTU_TUNGGU).timeout
 	buka_dialog(DIALOG_OTOMATIS, "start")
@@ -61,3 +63,14 @@ func _atur_tile(torch_mati: bool) -> void:
 	for t in [tile2, tile3]:
 		t.visible = torch_mati
 		t.collision_enabled = torch_mati
+		
+func _atur_tile2(torch_hit: bool) -> void:
+	tile2.visible = not torch_hit
+	tile2.collision_enabled = not torch_hit
+	tile3.visible = not torch_hit
+	tile3.collision_enabled = not torch_hit
+	tile4.visible = false
+	tile4.collision_enabled = false
+	for t in [tile4, tile2]:
+		t.visible = torch_hit
+		t.collision_enabled = torch_hit

@@ -1,6 +1,7 @@
 extends Area2D
 
 signal dimatikan
+signal hittorch
 
 @onready var torch: AnimatedSprite2D = $AnimatedSprite2D
 @export var smoke: AnimatedSprite2D 
@@ -38,4 +39,5 @@ func hentikan_torch() -> void:
 		smoke.visible = true
 		if smoke.sprite_frames != null and smoke.sprite_frames.has_animation("default"):
 			smoke.play("default")
+	hittorch.emit()
 	
