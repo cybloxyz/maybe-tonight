@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cstlv8sjclm3n"
+path="res://.godot/imported/yels22.dialogue-2a0674fc4dbf2aaf6c12e9926e38f51b.tres"
+
+[deps]
+
+source_file="res://dialogue/yels22.dialogue"
+dest_files=["res://.godot/imported/yels22.dialogue-2a0674fc4dbf2aaf6c12e9926e38f51b.tres"]
+
+[params]
+
+defaults=true

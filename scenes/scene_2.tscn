@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://y5hvtupixcch" path="res://scenes/torch.tscn" id="11_a3h35"]
 [ext_resource type="Script" uid="uid://c1unm123vr2oi" path="res://scenes/canvas_modulate.gd" id="11_unm0y"]
 [ext_resource type="Script" uid="uid://c1s5l835c4vol" path="res://scenes/torch.gd" id="12_a3h35"]
+[ext_resource type="Resource" uid="uid://cstlv8sjclm3n" path="res://dialogue/yels22.dialogue" id="16_vlvxn"]
 
 [sub_resource type="Gradient" id="Gradient_vlvxn"]
 offsets = PackedFloat32Array(0.2923077, 0.6666667, 0.7948718)
@@ -86,6 +87,42 @@ size = Vector2(72, 743)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nbtma"]
 size = Vector2(1159, 20)
+
+[sub_resource type="Animation" id="Animation_bt1fo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(770, 392)]
+}
+
+[sub_resource type="Animation" id="Animation_0xl4q"]
+resource_name = "see"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(770, 392), Vector2(972, 573), Vector2(972, 573)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oyiwn"]
+_data = {
+&"RESET": SubResource("Animation_bt1fo"),
+&"see": SubResource("Animation_0xl4q")
+}
 
 [node name="scene2" type="Node2D" unique_id=939608295]
 script = ExtResource("1_mejfh")
@@ -165,7 +202,7 @@ collision_layer = 2
 speaker_names = Array[String](["Yell-o"])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1696502939]
-position = Vector2(740, 433)
+position = Vector2(770, 392)
 scale = Vector2(0.99999994, 0.99999994)
 zoom = Vector2(3.5, 3.5)
 limit_left = 0
@@ -182,12 +219,23 @@ collision_mask = 4
 position = Vector2(374.375, 479)
 shape = SubResource("RectangleShape2D_pui1t")
 
-[node name="trigger" type="Area2D" parent="." unique_id=2130666968 groups=["trigger"]]
+[node name="trigger" type="Area2D" parent="." unique_id=2130666968 node_paths=PackedStringArray("anim") groups=["trigger"]]
 script = ExtResource("7_qo03w")
 file_dialog = ExtResource("8_ul8a6")
 file_dialog2 = ExtResource("9_41217")
+anim = NodePath("../AnimationPlayer2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="trigger" unique_id=1833457946]
+position = Vector2(87, 449)
+shape = SubResource("CircleShape2D_pui1t")
+
+[node name="trigger2" type="Area2D" parent="." unique_id=258586031 node_paths=PackedStringArray("anim") groups=["trigger"]]
+position = Vector2(682, -55)
+script = ExtResource("7_qo03w")
+file_dialog = ExtResource("16_vlvxn")
+anim = NodePath("../AnimationPlayer2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="trigger2" unique_id=858989718]
 position = Vector2(87, 449)
 shape = SubResource("CircleShape2D_pui1t")
 
@@ -203,12 +251,12 @@ collision_mask = 5
 position = Vector2(-64, 361.5)
 shape = SubResource("RectangleShape2D_a3h35")
 
-[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=731308190]
+[node name="areaubah" type="StaticBody2D" parent="." unique_id=731308190]
 position = Vector2(861, -5)
 collision_layer = 5
 collision_mask = 5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=827991677]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="areaubah" unique_id=827991677]
 position = Vector2(-93, 361.5)
 shape = SubResource("RectangleShape2D_a3h35")
 
@@ -227,3 +275,6 @@ position = Vector2(-365, -175)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="die" unique_id=789890957]
 position = Vector2(582, 729)
 shape = SubResource("RectangleShape2D_nbtma")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1938977035]
+libraries/ = SubResource("AnimationLibrary_oyiwn")

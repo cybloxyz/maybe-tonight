@@ -8,6 +8,7 @@ extends Node2D
 @onready var tile2: TileMapLayer = $TileMapLayer2
 @onready var tile3: TileMapLayer = $TileMapLayer3
 @onready var tile4: TileMapLayer = $TileMapLayer4
+@onready var colshape: CollisionShape2D = $areaubah/CollisionShape2D
 
 var WAKTU_TUNGGU: float = 1.2
 
@@ -65,12 +66,11 @@ func _atur_tile(torch_mati: bool) -> void:
 		t.collision_enabled = torch_mati
 		
 func _atur_tile2(torch_hit: bool) -> void:
-	tile2.visible = not torch_hit
-	tile2.collision_enabled = not torch_hit
-	tile3.visible = not torch_hit
-	tile3.collision_enabled = not torch_hit
-	tile4.visible = false
-	tile4.collision_enabled = false
-	for t in [tile4, tile2]:
+	for t in [tile2, tile4]:
 		t.visible = torch_hit
 		t.collision_enabled = torch_hit
+
+	tile3.visible = not torch_hit
+	tile3.collision_enabled = not torch_hit
+
+	colshape.disabled = torch_hit

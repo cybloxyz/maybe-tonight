@@ -5,6 +5,8 @@ extends Area2D
 @export var judul_dialog: String = "start"
 
 @export var anim: AnimationPlayer
+@export var nama_animasi: String = "see"
+@export var nama_animasi2: String = ""
 
 var sudah_dipicu: bool = false
 var sudah_dipicu2: bool = false
@@ -16,14 +18,20 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player1" and not sudah_dipicu:
 		sudah_dipicu = true
 		body.kunci_diam()
+		_jalankan(file_dialog, nama_animasi)
 
-		if file_dialog != null:
-			DialogueManager.show_dialogue_balloon(file_dialog, judul_dialog)
-		return
-
-	if body.name == "Player2" and not sudah_dipicu2:
+	elif body.name == "Player2" and not sudah_dipicu2:
 		sudah_dipicu2 = true
-		if body.has_method("set_stay_mode"):
-			body.set_stay_mode(true)
-		if file_dialog2 != null:
-			DialogueManager.show_dialogue_balloon(file_dialog2, judul_dialog)
+		body.set_stay_mode(true)
+		_jalankan(file_dialog2, nama_animasi2)
+
+func _jalankan(dialog: DialogueResource, animasi: String) -> void:
+	if dialog != null:
+		var balloon := DialogueManager.show_dialogue_balloon(dialog, judul_dialog)
+		await balloon.tree_exited
+
+	if anim != null and anim.has_animation(animasi):
+		CahayaGlobal.cutscene_aktif = true
+		anim.play(animasi)
+		await anim.animation_finished
+		CahayaGlobal.cutscene_aktif = false
