@@ -221,11 +221,11 @@ collision_mask = 4
 position = Vector2(374.375, 479)
 shape = SubResource("RectangleShape2D_pui1t")
 
-[node name="trigger" type="Area2D" parent="." unique_id=2130666968 node_paths=PackedStringArray("anim") groups=["trigger"]]
+[node name="trigger" type="Area2D" parent="." unique_id=2130666968 groups=["trigger"]]
 script = ExtResource("7_qo03w")
 file_dialog = ExtResource("8_ul8a6")
 file_dialog2 = ExtResource("9_41217")
-anim = NodePath("../AnimationPlayer")
+nama_animasi = ""
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="trigger" unique_id=1833457946]
 position = Vector2(87, 449)

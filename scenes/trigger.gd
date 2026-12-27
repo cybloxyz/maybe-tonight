@@ -26,7 +26,7 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body.name == "Player2" and not sudah_dipicu2:
 		sudah_dipicu2 = true
 		body.set_stay_mode(true)
-		_jalankan(file_dialog2, nama_animasi2)
+		_mulai(file_dialog2)
 
 func _jalankan(dialog: DialogueResource, animasi: String) -> void:
 	if dialog != null:
@@ -38,3 +38,8 @@ func _jalankan(dialog: DialogueResource, animasi: String) -> void:
 		anim.play(animasi)
 		await anim.animation_finished
 		CahayaGlobal.cutscene_aktif = false
+
+func _mulai(dialog: DialogueResource) -> void:
+	if dialog != null:
+		var balloon := DialogueManager.show_dialogue_balloon(dialog, judul_dialog)
+		await balloon.tree_exited

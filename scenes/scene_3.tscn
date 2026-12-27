@@ -1,11 +1,13 @@
 [gd_scene format=4 uid="uid://dnlapsoxu8d1q"]
 
 [ext_resource type="Texture2D" uid="uid://dy5n720ed34ih" path="res://assets/Unknown Nights/Rupture of Babel.png" id="1_cjh3u"]
+[ext_resource type="Script" uid="uid://dxf0fhmvayia5" path="res://scenes/scene_3.gd" id="1_xcvhn"]
 [ext_resource type="TileSet" uid="uid://dl4m7guu0bwta" path="res://tress/tiles.tres" id="2_xcvhn"]
 [ext_resource type="PackedScene" uid="uid://hsremje4gtv7" path="res://scenes/go-oh.tscn" id="3_toq7q"]
 [ext_resource type="PackedScene" uid="uid://bpspgf0850w7r" path="res://scenes/yell-ow.tscn" id="4_r2pi8"]
 
 [node name="scene3" type="Node2D" unique_id=262507736]
+script = ExtResource("1_xcvhn")
 
 [node name="RuptureOfBabel" type="Sprite2D" parent="." unique_id=663719205]
 self_modulate = Color(0.41981313, 0.41981313, 0.4198131, 1)
@@ -21,16 +23,6 @@ tile_set = ExtResource("2_xcvhn")
 tile_map_data = PackedByteArray("AAAkAAkAAQANAAEAAAAQAAgAAQAMAAEAAAAKAAsAAQANAAEAAAAZAAgAAQANAAEAAAAVABYAAQANAAEAAAAuAAkAAQANAAEAAAA=")
 tile_set = ExtResource("2_xcvhn")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1270308487]
-position = Vector2(116, 82.00003)
-scale = Vector2(0.99999994, 0.99999994)
-zoom = Vector2(3.5, 3.5)
-limit_left = 0
-limit_top = 0
-limit_right = 1150
-limit_bottom = 700
-limit_smoothed = true
-
 [node name="Player2" parent="." unique_id=225356616 groups=["player"] instance=ExtResource("3_toq7q")]
 position = Vector2(10, 124)
 collision_layer = 2
@@ -40,3 +32,13 @@ position = Vector2(34, 124.99999)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
 speaker_names = Array[String](["Yell-o"])
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1270308487]
+position = Vector2(116, 82.00003)
+scale = Vector2(0.99999994, 0.99999994)
+zoom = Vector2(3.5, 3.5)
+limit_left = 0
+limit_top = 0
+limit_right = 1150
+limit_bottom = 700
+limit_smoothed = true
