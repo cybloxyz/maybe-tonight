@@ -12,7 +12,10 @@ var sudah_dipicu: bool = false
 var sudah_dipicu2: bool = false
 
 func _ready() -> void:
+	if anim == null:
+		anim = get_tree().current_scene.get_node_or_null("AnimationPlayer")
 	body_entered.connect(_on_body_entered)
+	print("trigger siap, anim: ", anim, " daftar: ", anim.get_animation_list() if anim != null else [])
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player1" and not sudah_dipicu:

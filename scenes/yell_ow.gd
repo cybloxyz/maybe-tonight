@@ -225,10 +225,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 	_coba_kena_damage(area, 1)
 	
-	if area.is_in_group("trigger"):
-		kunci_diam()
-		if area.get("file_dialog") != null:
-			DialogueManager.show_dialogue_balloon(area.file_dialog, area.judul_dialog)
+	if area.is_in_group("trigger") and area.has_method("_on_body_entered"):
+		area._on_body_entered(self)
+
+			
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("hantu"):

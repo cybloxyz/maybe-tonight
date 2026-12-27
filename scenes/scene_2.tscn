@@ -152,11 +152,13 @@ visible = false
 tile_map_data = PackedByteArray("AAAHAB0AAQAHAAAAAAAIAB0AAQAHAAAAAAAJAB0AAQAHAAAAAAAKAB0AAQAHAAAAAAALAB0AAQAHAAAAAAAMAB0AAQAHAAAAAAANAB0AAQAHAAAAAAAOAB0AAQAHAAAAAAAPAB0AAQAHAAAAAAAQAB0AAQAHAAAAAAARAB0AAQAHAAAAAAASAB0AAQAHAAAAAAATAB0AAQAHAAAAAAAUAB0AAQAHAAAAAAAVAB0AAQAHAAAAAAAWAB0AAQAHAAAAAAAXAB0AAQAHAAAAAAAYAB0AAQAHAAAAAAAZAB0AAQAHAAAAAAAaAB0AAQAHAAAAAAAbAB0AAQAHAAAAAAAcAB0AAQAHAAAAAAAdAB0AAQAHAAAAAAAeAB0AAQAHAAAAAAAfAB0AAQAHAAAAAAAgAB0AAQAHAAAAAAAhAB0AAQAHAAAAAAAiAB0AAQAHAAAAAAAjAB0AAQAHAAAAAAAkAB0AAQAHAAAAAAAlAB0AAQAHAAAAAAAmAB0AAQAHAAAAAAAnAB0AAQAHAAAAAAAoAB0AAQAHAAAAAAApAB0AAQAHAAAAAAAqAB0AAQAHAAAAAAArAB0AAQAHAAAAAAAsAB0AAQAHAAAAAAAtAB0AAQAHAAAAAAA=")
 tile_set = ExtResource("4_nb8vq")
 
-[node name="Area2D" parent="." unique_id=642264375 instance=ExtResource("5_nbtma")]
+[node name="Hole" parent="." unique_id=642264375 instance=ExtResource("5_nbtma")]
 position = Vector2(973, 552)
 scale = Vector2(8.5, 8.5)
+aktif_dari_awal = true
+target_scene = "uid://dnlapsoxu8d1q"
 
-[node name="PointLight2D" type="PointLight2D" parent="Area2D" unique_id=554047977]
+[node name="PointLight2D" type="PointLight2D" parent="Hole" unique_id=554047977]
 position = Vector2(-0.23529416, 10.588236)
 texture = SubResource("GradientTexture2D_qkxju")
 
@@ -223,7 +225,7 @@ shape = SubResource("RectangleShape2D_pui1t")
 script = ExtResource("7_qo03w")
 file_dialog = ExtResource("8_ul8a6")
 file_dialog2 = ExtResource("9_41217")
-anim = NodePath("../AnimationPlayer2")
+anim = NodePath("../AnimationPlayer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="trigger" unique_id=1833457946]
 position = Vector2(87, 449)
@@ -234,6 +236,7 @@ position = Vector2(682, -55)
 script = ExtResource("7_qo03w")
 file_dialog = ExtResource("16_vlvxn")
 anim = NodePath("../AnimationPlayer2")
+nama_animasi2 = "see"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="trigger2" unique_id=858989718]
 position = Vector2(87, 449)

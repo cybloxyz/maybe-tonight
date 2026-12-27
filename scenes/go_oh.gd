@@ -201,11 +201,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		global_position = target_follow.global_position + Vector2(-25.0, -20.0)
 	if area.is_in_group("tog"):
 		_tog_aktif = area
-	if area.is_in_group("trigger"):
-		if area.get("file_dialog2") != null:
-			DialogueManager.show_dialogue_balloon(area.file_dialog2, area.judul_dialog)
-		else:
-			return
+	if area.is_in_group("trigger") and area.has_method("_on_body_entered"):
+		area._on_body_entered(self)
 	if area.is_in_group("torch"):
 		if Input.is_action_just_pressed("tembak") and tembak_torch != 1:
 			tembak_torch += 1
