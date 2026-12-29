@@ -109,34 +109,33 @@ script = ExtResource("7_ruw3y")
 position = Vector2(335, 427)
 shape = SubResource("RectangleShape2D_7182s")
 
-[node name="grass" parent="." unique_id=1767380177 instance=ExtResource("8_7182s")]
-position = Vector2(448, 340)
+[node name="grass" parent="." unique_id=1767380177 groups=["grass"] instance=ExtResource("8_7182s")]
+position = Vector2(448, 341)
 
-[node name="grass3" parent="." unique_id=1328807304 instance=ExtResource("8_7182s")]
+[node name="grass3" parent="." unique_id=1328807304 groups=["grass"] instance=ExtResource("8_7182s")]
 position = Vector2(528, 339)
 
 [node name="Player1" parent="." unique_id=2146705839 instance=ExtResource("3_5fb3c")]
 position = Vector2(34, 124.99999)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
-speaker_names = Array[String](["Yell-o"])
 
-[node name="grass2" parent="." unique_id=193448961 instance=ExtResource("8_7182s")]
+[node name="grass2" parent="." unique_id=193448961 groups=["grass"] instance=ExtResource("8_7182s")]
 position = Vector2(488, 339)
 
-[node name="grass4" parent="." unique_id=1027164419 instance=ExtResource("8_7182s")]
+[node name="grass4" parent="." unique_id=1027164419 groups=["grass"] instance=ExtResource("8_7182s")]
 position = Vector2(568, 339)
 
-[node name="grass5" parent="." unique_id=1650069149 instance=ExtResource("8_7182s")]
+[node name="grass5" parent="." unique_id=1650069149 groups=["grass"] instance=ExtResource("8_7182s")]
 position = Vector2(608, 338)
 
-[node name="grass6" parent="." unique_id=1964044432 instance=ExtResource("8_7182s")]
+[node name="grass6" parent="." unique_id=1964044432 groups=["grass"] instance=ExtResource("8_7182s")]
 position = Vector2(410, 339)
 
-[node name="grass7" parent="." unique_id=448695791 instance=ExtResource("8_7182s")]
+[node name="grass7" parent="." unique_id=448695791 groups=["grass"] instance=ExtResource("8_7182s")]
 position = Vector2(373, 340)
 
-[node name="grass8" parent="." unique_id=120847820 instance=ExtResource("8_7182s")]
+[node name="grass8" parent="." unique_id=120847820 groups=["grass"] instance=ExtResource("8_7182s")]
 position = Vector2(349, 355)
 
 [node name="skeletonhead" parent="." unique_id=1068936792 node_paths=PackedStringArray("portal") instance=ExtResource("9_tpwpp")]
@@ -144,6 +143,7 @@ position = Vector2(625, 331)
 portal = NodePath("../portal")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=444661444 groups=["gelap"]]
+visible = false
 color = Color(0.10747974, 0.10747973, 0.107479684, 1)
 script = ExtResource("11_dqloj")
 warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)

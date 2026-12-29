@@ -3,12 +3,8 @@
 [ext_resource type="Script" uid="uid://cn2s3pwmtm4dg" path="res://scenes/tronchung.gd" id="1_4p0mj"]
 [ext_resource type="Texture2D" uid="uid://h6q7q1drjahf" path="res://assets/tronchungo3/tronchungo3.png" id="1_fom3l"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_08bal"]
-radius = 57.0
-height = 182.0
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gt5g8"]
-size = Vector2(234, 186)
+size = Vector2(342, 240)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4p0mj"]
 atlas = ExtResource("1_fom3l")
@@ -267,17 +263,16 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pui1t"]
+size = Vector2(156, 196)
+
 [node name="tronchung" type="StaticBody2D" unique_id=1989871260]
 script = ExtResource("1_4p0mj")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1759071633]
-position = Vector2(2, 27)
-shape = SubResource("CapsuleShape2D_08bal")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=954588585]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=127611511]
-position = Vector2(3, 38)
+position = Vector2(15, 11)
 shape = SubResource("RectangleShape2D_gt5g8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=2048953429]
@@ -285,3 +280,7 @@ scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_pui1t")
 animation = &"aaaagh"
 flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1492929341]
+position = Vector2(2, -4)
+shape = SubResource("RectangleShape2D_pui1t")

@@ -6,10 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://hsremje4gtv7" path="res://scenes/go-oh.tscn" id="3_toq7q"]
 [ext_resource type="PackedScene" uid="uid://v4h47nuixyk8" path="res://scenes/tronchung.tscn" id="4_63cu2"]
 [ext_resource type="PackedScene" uid="uid://bpspgf0850w7r" path="res://scenes/yell-ow.tscn" id="4_r2pi8"]
+[ext_resource type="SpriteFrames" uid="uid://bogbctl7dnxia" path="res://tress/smoke.tres" id="5_gmcgl"]
 [ext_resource type="Script" uid="uid://dst5e8hv8yoby" path="res://scenes/die.gd" id="6_toq7q"]
 [ext_resource type="Script" uid="uid://c1unm123vr2oi" path="res://scenes/canvas_modulate.gd" id="7_r2pi8"]
 [ext_resource type="PackedScene" uid="uid://pem3atp3s3vj" path="res://scenes/trigger.tscn" id="8_lmrsu"]
 [ext_resource type="Resource" uid="uid://bjtoifvk1tah" path="res://dialogue/yels3.dialogue" id="9_087sr"]
+[ext_resource type="PackedScene" uid="uid://dgkv2ut8sew22" path="res://scenes/plantg.tscn" id="12_5uf0h"]
+[ext_resource type="PackedScene" uid="uid://bnjjey0jhrmq4" path="res://scenes/plantg4.tscn" id="13_gm7q5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pui1t"]
 size = Vector2(378, 332)
@@ -99,8 +102,16 @@ tile_set = ExtResource("2_xcvhn")
 
 [node name="tileup" type="Area2D" parent="." unique_id=580535067]
 
-[node name="tronchung" parent="tileup" unique_id=1989871260 instance=ExtResource("4_63cu2")]
+[node name="tronchung" parent="tileup" unique_id=1989871260 node_paths=PackedStringArray("smoke") instance=ExtResource("4_63cu2")]
 position = Vector2(948, 467)
+smoke = NodePath("AnimatedSprite2D2")
+namaanim = "default"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="tileup/tronchung" unique_id=362399950]
+visible = false
+position = Vector2(13, -3)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("5_gmcgl")
 
 [node name="TileMapLayer3" type="TileMapLayer" parent="tileup" unique_id=400559954]
 tile_map_data = PackedByteArray("AABHACMAAQABAAAAAABHACQAAQABAAEAAABHACUAAQABAAEAAABHACYAAQABAAEAAABIACMAAQACAAAAAABIACQAAQACAAEAAABIACUAAQACAAEAAABIACYAAQACAAEAAAAwACMAAQAAAAAAAAAwACQAAQAAAAEAAAAwACUAAQAAAAEAAAAwACYAAQAAAAEAAAAwACcAAQAAAAEAAAAwACgAAQAAAAEAAAAwACkAAQAAAAIAAAAxACMAAQABAAAAAAAxACQAAQABAAEAAAAxACUAAQABAAEAAAAxACYAAQABAAEAAAAxACcAAQABAAEAAAAxACgAAQABAAEAAAAxACkAAQABAAIAAAAyACMAAQABAAAAAAAyACQAAQABAAEAAAAyACUAAQABAAEAAAAyACYAAQABAAEAAAAyACcAAQABAAEAAAAyACgAAQABAAEAAAAyACkAAQABAAIAAAAzACMAAQABAAAAAAAzACQAAQABAAEAAAAzACUAAQABAAEAAAAzACYAAQABAAEAAAAzACcAAQABAAEAAAAzACgAAQABAAEAAAAzACkAAQABAAIAAAA0ACMAAQABAAAAAAA0ACQAAQABAAEAAAA0ACUAAQABAAEAAAA0ACYAAQABAAEAAAA0ACcAAQABAAEAAAA0ACgAAQABAAEAAAA0ACkAAQABAAIAAAA1ACMAAQABAAAAAAA1ACQAAQABAAEAAAA1ACUAAQABAAEAAAA1ACYAAQABAAEAAAA1ACcAAQABAAEAAAA1ACgAAQABAAEAAAA1ACkAAQABAAIAAAA2ACMAAQABAAAAAAA2ACQAAQABAAEAAAA2ACUAAQABAAEAAAA2ACYAAQABAAEAAAA2ACcAAQABAAEAAAA2ACgAAQABAAEAAAA2ACkAAQABAAIAAAA3ACMAAQABAAAAAAA3ACQAAQABAAEAAAA3ACUAAQABAAEAAAA3ACYAAQABAAEAAAA3ACcAAQABAAEAAAA3ACgAAQABAAEAAAA3ACkAAQABAAIAAAA4ACMAAQABAAAAAAA4ACQAAQABAAEAAAA4ACUAAQABAAEAAAA4ACYAAQABAAEAAAA4ACcAAQABAAEAAAA4ACgAAQABAAEAAAA4ACkAAQABAAIAAAA5ACMAAQABAAAAAAA5ACQAAQABAAEAAAA5ACUAAQABAAEAAAA5ACYAAQABAAEAAAA5ACcAAQABAAEAAAA5ACgAAQABAAEAAAA5ACkAAQABAAIAAAA6ACMAAQABAAAAAAA6ACQAAQABAAEAAAA6ACUAAQABAAEAAAA6ACYAAQABAAEAAAA6ACcAAQABAAEAAAA6ACgAAQABAAEAAAA6ACkAAQABAAIAAAA7ACMAAQABAAAAAAA7ACQAAQABAAEAAAA7ACUAAQABAAEAAAA7ACYAAQABAAEAAAA7ACcAAQABAAEAAAA7ACgAAQABAAEAAAA7ACkAAQABAAIAAAA8ACMAAQABAAAAAAA8ACQAAQABAAEAAAA8ACUAAQABAAEAAAA8ACYAAQABAAEAAAA8ACcAAQABAAEAAAA8ACgAAQABAAEAAAA8ACkAAQABAAIAAAA9ACMAAQABAAAAAAA9ACQAAQABAAEAAAA9ACUAAQABAAEAAAA9ACYAAQABAAEAAAA9ACcAAQABAAEAAAA9ACgAAQABAAEAAAA9ACkAAQABAAIAAAA+ACMAAQABAAAAAAA+ACQAAQABAAEAAAA+ACUAAQABAAEAAAA+ACYAAQABAAEAAAA+ACcAAQABAAEAAAA+ACgAAQABAAEAAAA+ACkAAQABAAIAAAA/ACMAAQABAAAAAAA/ACQAAQABAAEAAAA/ACUAAQABAAEAAAA/ACYAAQABAAEAAAA/ACcAAQABAAEAAAA/ACgAAQABAAEAAAA/ACkAAQABAAIAAABAACMAAQABAAAAAABAACQAAQABAAEAAABAACUAAQABAAEAAABAACYAAQABAAEAAABAACcAAQABAAEAAABAACgAAQABAAEAAABAACkAAQABAAIAAABBACMAAQABAAAAAABBACQAAQABAAEAAABBACUAAQABAAEAAABBACYAAQABAAEAAABBACcAAQABAAEAAABBACgAAQABAAEAAABBACkAAQABAAIAAABCACMAAQABAAAAAABCACQAAQABAAEAAABCACUAAQABAAEAAABCACYAAQABAAEAAABCACcAAQABAAEAAABCACgAAQABAAEAAABCACkAAQABAAIAAABDACMAAQABAAAAAABDACQAAQABAAEAAABDACUAAQABAAEAAABDACYAAQABAAEAAABDACcAAQABAAEAAABDACgAAQABAAEAAABDACkAAQABAAIAAABEACMAAQABAAAAAABEACQAAQABAAEAAABEACUAAQABAAEAAABEACYAAQABAAEAAABEACcAAQABAAEAAABEACgAAQABAAEAAABEACkAAQABAAIAAABFACMAAQABAAAAAABFACQAAQABAAEAAABFACUAAQABAAEAAABFACYAAQABAAEAAABFACcAAQABAAEAAABFACgAAQABAAEAAABFACkAAQABAAIAAABGACMAAQABAAAAAABGACQAAQABAAEAAABGACUAAQABAAEAAABGACYAAQABAAEAAABGACcAAQABAAEAAABGACgAAQABAAEAAABGACkAAQABAAIAAAA=")
@@ -121,7 +132,7 @@ collision_layer = 2
 position = Vector2(34, 124.99999)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
-speaker_names = Array[String](["Yell-o"])
+max_hp = 6
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1270308487]
 position = Vector2(141, 510.99997)
@@ -188,6 +199,38 @@ file_dialog = ExtResource("9_087sr")
 file_dialog2 = null
 anim = NodePath("../AnimationPlayer")
 nama_animasi = "tree"
+
+[node name="plantg" parent="." unique_id=1710178057 instance=ExtResource("12_5uf0h")]
+position = Vector2(533, 542)
+scale = Vector2(1.5, 1.5)
+
+[node name="plantg2" parent="." unique_id=876332912 instance=ExtResource("12_5uf0h")]
+position = Vector2(590, 543)
+scale = Vector2(1.5, 1.5)
+
+[node name="plantg3" parent="." unique_id=2071787752 instance=ExtResource("12_5uf0h")]
+position = Vector2(482, 542)
+scale = Vector2(1.5, 1.5)
+
+[node name="Area2D3" parent="." unique_id=1767380177 groups=["grass"] instance=ExtResource("13_gm7q5")]
+position = Vector2(416.00003, 520)
+scale = Vector2(3, 3)
+
+[node name="Area2D4" parent="." unique_id=750356912 groups=["grass2"] instance=ExtResource("13_gm7q5")]
+position = Vector2(517, 515)
+scale = Vector2(3, 3)
+
+[node name="Area2D5" parent="." unique_id=1068103914 groups=["grass2"] instance=ExtResource("13_gm7q5")]
+position = Vector2(322, 518)
+scale = Vector2(3, 3)
+
+[node name="Area2D6" parent="." unique_id=1672945728 groups=["grass2"] instance=ExtResource("13_gm7q5")]
+position = Vector2(617, 517)
+scale = Vector2(3, 3)
+
+[node name="Area2D7" parent="." unique_id=1180192006 groups=["grass2"] instance=ExtResource("13_gm7q5")]
+position = Vector2(720, 520)
+scale = Vector2(3, 3)
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]

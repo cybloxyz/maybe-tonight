@@ -245,7 +245,7 @@ radius = 4.0
 height = 24.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qkxju"]
-radius = 13.038404
+radius = 20.024984
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cn7ik"]
 atlas = ExtResource("8_epcm0")

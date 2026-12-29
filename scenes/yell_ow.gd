@@ -8,7 +8,7 @@ const JUMP_VELOCITY = -320.0
 const FOLLOW_DISTANCE = 60.0  # Jarak maksimal sebelum karakter kedua mulai mengejar
 const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
 const MAX_STAY = 500.0
-const DAMAGE_GROUPS: Array[String] = ["enemy", "enemyhit", "grass", "danger"] # Hapus/tambah group sesuai kebutuhan
+const DAMAGE_GROUPS: Array[String] = ["enemy", "enemyhit", "grass", "danger"]
 
 @export var max_hp: int = 3
 @export var invuln_time: float = 0.8
@@ -18,7 +18,6 @@ const DAMAGE_GROUPS: Array[String] = ["enemy", "enemyhit", "grass", "danger"] # 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var indikator: Polygon2D = $Indikator
 @onready var indikator2: Polygon2D = $Indikator2
-
 
 var is_active: bool = false
 var target_follow: CharacterBody2D = null
@@ -82,7 +81,6 @@ func _physics_process(delta: float) -> void:
 		if is_active:
 			indikator.position.y = -25.0 + sin(Time.get_ticks_msec() * 0.008) * 2.5
 
-	# Gravitasi tetap berlaku untuk keduanya
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -92,7 +90,16 @@ func _physics_process(delta: float) -> void:
 		_gerak_mengikuti()
 
 	move_and_slide()
+	_cek_area_bahaya_berkelanjutan()
 	_update_animasi()
+
+func _cek_area_bahaya_berkelanjutan() -> void:
+	if is_dead or is_invulnerable or $Area2D == null:
+		return
+	for area in $Area2D.get_overlapping_areas():
+		if _punya_group_damage(area):
+			_coba_kena_damage(area, 1)
+			break
 
 func _gerak_manual() -> void:
 	if Input.is_action_just_pressed("lompat") and is_on_floor():
@@ -108,9 +115,15 @@ func _gerak_manual() -> void:
 		punch = true
 		anim.play("hit")
 		
+		# Cek Area2D (seperti torch)
 		for area in $Area2D.get_overlapping_areas():
 			if area.has_method("hentikan_torch"):
 				area.hentikan_torch()
+		
+		# Cek StaticBody2D / Enemy di dalam area pukulan
+		for body in $Area2D.get_overlapping_bodies():
+			if body.has_method("terima_damage"):
+				body.terima_damage(1)
 				
 		await get_tree().create_timer(0.45).timeout
 		punch = false
@@ -121,8 +134,6 @@ func set_stay_mode(aktif: bool) -> void:
 		velocity.x = 0.0
 
 func _gerak_mengikuti() -> void:
-	# Kena trigger: diam, tidak mengejar dan tidak teleport
-	# Harus dicek paling atas
 	if terkunci or target_follow == null:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		return
@@ -136,18 +147,15 @@ func _gerak_mengikuti() -> void:
 			return
 		stay_mode = false
 
-	# Teleportasi dekat jika benar-benar tertinggal jauh/nyangkut
 	if jarak_total > MAX_DISTANCE:
 		global_position = target_follow.global_position + Vector2(-sign(jarak_x) * 30.0, -10.0)
 		velocity = Vector2.ZERO
 		return
 
-	# Kejar jika jarak horizontal melebihi batas FOLLOW_DISTANCE
 	if abs(jarak_x) > FOLLOW_DISTANCE:
 		var arah : float = sign(jarak_x)
 		velocity.x = arah * (SPEED * 0.95)
 
-		# Otomatis lompat jika mentok tembok atau target berada jauh di atas
 		if is_on_floor() and (is_on_wall() or target_follow.global_position.y < global_position.y - 35.0):
 			velocity.y = JUMP_VELOCITY
 	else:
@@ -215,8 +223,8 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		_mati()
 		return
 
-	if area.is_in_group("grass") and area.has_method("animasi"):
-		area.animasi()
+	if area.is_in_group("grass") or area.is_in_group("grass2") and area.has_method("animasi"):
+		area.animasi() 
 		
 	if area.is_in_group("torch"):
 		if Input.is_action_just_pressed("dar"):
@@ -228,14 +236,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if area.is_in_group("trigger") and area.has_method("_on_body_entered"):
 		area._on_body_entered(self)
 
-			
-
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("hantu"):
 		if body.has_method("punchd"):
 			body.punchd()
-	if body.has_method("terima_damage"):
-		body.terima_damage(1)
 	_coba_kena_damage(body)
 
 func set_active(active: bool) -> void:
