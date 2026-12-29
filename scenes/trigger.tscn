@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://pem3atp3s3vj"]
+
+[ext_resource type="Script" uid="uid://ha8b2jv4jfki" path="res://scenes/trigger.gd" id="1_xh6i1"]
+[ext_resource type="Resource" uid="uid://d35usnt3i84fd" path="res://dialogue/yel-s2.dialogue" id="2_727f2"]
+[ext_resource type="Resource" uid="uid://bwmaw4kvjwee8" path="res://dialogue/go-s2.dialogue" id="3_iy0cp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pui1t"]
+radius = 18.027756
+
+[node name="trigger" type="Area2D" unique_id=1996317810 groups=["trigger"]]
+script = ExtResource("1_xh6i1")
+file_dialog = ExtResource("2_727f2")
+file_dialog2 = ExtResource("3_iy0cp")
+nama_animasi = ""
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1187279190]
+position = Vector2(87, 449)
+shape = SubResource("CircleShape2D_pui1t")

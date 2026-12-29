@@ -8,13 +8,12 @@
 [ext_resource type="PackedScene" uid="uid://1ihm8a0ne3h8" path="res://scenes/hole.tscn" id="5_nbtma"]
 [ext_resource type="Script" uid="uid://ha8b2jv4jfki" path="res://scenes/trigger.gd" id="7_qo03w"]
 [ext_resource type="Resource" uid="uid://bl5rx4lauuoq4" path="res://dialogue/torchs2.dialogue" id="8_8egj7"]
-[ext_resource type="Resource" uid="uid://d35usnt3i84fd" path="res://dialogue/yel-s2.dialogue" id="8_ul8a6"]
 [ext_resource type="SpriteFrames" uid="uid://bogbctl7dnxia" path="res://tress/smoke.tres" id="9_4xuhb"]
-[ext_resource type="Resource" uid="uid://bwmaw4kvjwee8" path="res://dialogue/go-s2.dialogue" id="9_41217"]
 [ext_resource type="PackedScene" uid="uid://bpspgf0850w7r" path="res://scenes/yell-ow.tscn" id="9_i44rj"]
 [ext_resource type="PackedScene" uid="uid://y5hvtupixcch" path="res://scenes/torch.tscn" id="11_a3h35"]
 [ext_resource type="Script" uid="uid://c1unm123vr2oi" path="res://scenes/canvas_modulate.gd" id="11_unm0y"]
 [ext_resource type="Script" uid="uid://c1s5l835c4vol" path="res://scenes/torch.gd" id="12_a3h35"]
+[ext_resource type="PackedScene" uid="uid://pem3atp3s3vj" path="res://scenes/trigger.tscn" id="13_nbtma"]
 [ext_resource type="Resource" uid="uid://cstlv8sjclm3n" path="res://dialogue/yels22.dialogue" id="16_vlvxn"]
 
 [sub_resource type="Gradient" id="Gradient_vlvxn"]
@@ -222,15 +221,7 @@ collision_mask = 4
 position = Vector2(374.375, 479)
 shape = SubResource("RectangleShape2D_pui1t")
 
-[node name="trigger" type="Area2D" parent="." unique_id=2130666968 groups=["trigger"]]
-script = ExtResource("7_qo03w")
-file_dialog = ExtResource("8_ul8a6")
-file_dialog2 = ExtResource("9_41217")
-nama_animasi = ""
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="trigger" unique_id=1833457946]
-position = Vector2(87, 449)
-shape = SubResource("CircleShape2D_pui1t")
+[node name="trigger" parent="." unique_id=1996317810 instance=ExtResource("13_nbtma")]
 
 [node name="trigger2" type="Area2D" parent="." unique_id=258586031 node_paths=PackedStringArray("anim") groups=["trigger"]]
 position = Vector2(682, -55)
