@@ -8,7 +8,7 @@ const JUMP_VELOCITY = -320.0
 const FOLLOW_DISTANCE = 60.0  # Jarak maksimal sebelum karakter kedua mulai mengejar
 const MAX_DISTANCE = 250.0   # Batas jarak darurat jika tersangkut terlalu jauh
 const MAX_STAY = 500.0
-const DAMAGE_GROUPS: Array[String] = ["enemy", "grass", "danger"] # Hapus/tambah group sesuai kebutuhan
+const DAMAGE_GROUPS: Array[String] = ["enemy", "enemyhit", "grass", "danger"] # Hapus/tambah group sesuai kebutuhan
 
 @export var max_hp: int = 3
 @export var invuln_time: float = 0.8
@@ -234,7 +234,8 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("hantu"):
 		if body.has_method("punchd"):
 			body.punchd()
-
+	if body.has_method("terima_damage"):
+		body.terima_damage(1)
 	_coba_kena_damage(body)
 
 func set_active(active: bool) -> void:

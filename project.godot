@@ -49,6 +49,7 @@ light=""
 gelap=""
 danger=""
 trigger=""
+enemyhit=""
 
 [input]
 
