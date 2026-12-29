@@ -56,10 +56,16 @@ func _physics_process(delta: float) -> void:
 		jumlah_tembak += 1
 		if _tog_aktif != null and _tog_aktif.has_method("smkoi") and jumlah_tembak >=5:
 			_tog_aktif.smkoi()
-			
+		
 	if is_active and Input.is_action_just_pressed("tembak"):
 		if _tog_aktif != null and _tog_aktif.has_method("anim"):
 			_tog_aktif.anim()
+	
+		if has_node("Area2D"):
+			for area in $Area2D.get_overlapping_areas():
+				if area.is_in_group("grass2") and area.has_method("anim"):
+					area.anim()
+				
 			
 	# Gravitasi hanya berlaku saat TIDAK floating
 	if not is_floating and not is_on_floor():
@@ -201,9 +207,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		global_position = target_follow.global_position + Vector2(-25.0, -20.0)
 	if area.is_in_group("tog"):
 		_tog_aktif = area
+	if area.is_in_group("grass2"):
+		_tog_aktif = area
 	if area.is_in_group("trigger"):
-		if area.get("file_dialog") != null:
-			DialogueManager.show_dialogue_balloon(area.file_dialog, area.judul_dialog)
+		pass
 			
 	if area.is_in_group("torch"):
 		if Input.is_action_just_pressed("tembak") and tembak_torch != 1:

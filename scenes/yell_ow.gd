@@ -223,8 +223,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		_mati()
 		return
 
-	if area.is_in_group("grass") or area.is_in_group("grass2") and area.has_method("animasi"):
+	if area.is_in_group("grass") and area.has_method("animasi"):
 		area.animasi() 
+	if area.is_in_group("grass2"):
+		area.animasi()
 		
 	if area.is_in_group("torch"):
 		if Input.is_action_just_pressed("dar"):

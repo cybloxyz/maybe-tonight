@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cn2s3pwmtm4dg" path="res://scenes/tronchung.gd" id="1_4p0mj"]
 [ext_resource type="Texture2D" uid="uid://h6q7q1drjahf" path="res://assets/tronchungo3/tronchungo3.png" id="1_fom3l"]
+[ext_resource type="Script" uid="uid://ke3fyj3j6l77" path="res://scenes/progress_bar_tronchung.gd" id="3_pvup1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gt5g8"]
 size = Vector2(342, 240)
@@ -284,3 +285,11 @@ flip_h = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1492929341]
 position = Vector2(2, -4)
 shape = SubResource("RectangleShape2D_pui1t")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=2124819264]
+offset_left = -96.0
+offset_top = -147.0
+offset_right = 98.0
+offset_bottom = -140.0
+show_percentage = false
+script = ExtResource("3_pvup1")
