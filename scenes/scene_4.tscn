@@ -187,7 +187,6 @@ warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=140873935]
 position = Vector2(712, 472)
 scale = Vector2(0.99999994, 0.99999994)
-offset = Vector2(0, -50)
 zoom = Vector2(2.5, 2.5)
 limit_left = 0
 limit_top = 3
