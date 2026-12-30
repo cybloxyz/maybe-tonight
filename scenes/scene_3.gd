@@ -3,17 +3,34 @@ extends Node2D
 @onready var player1: CharacterBody2D = $Player1
 @onready var player2: CharacterBody2D = $Player2
 @onready var camera: Camera2D = $Camera2D
-
-const DIALOG_OTOMATIS = preload("res://dialogue/init.dialogue")
+@onready var gelap: CanvasModulate = $xtragelap
+@export var enemy: StaticBody2D
+@export var animation: AnimationPlayer
 
 var active_index: int = 0
+var ending: bool = false
 
 func _ready() -> void:
-	
-	# Saling menargetkan satu sama lain
+	gelap.visible = false
 	player1.target_follow = player2
 	player2.target_follow = player1
 	_set_karakter_aktif(0)
+	if enemy != null:
+		enemy.sudah_mati.connect(_on_enemy_sudah_mati)
+		
+func _on_enemy_sudah_mati() -> void:
+	if ending:
+		return
+	await get_tree().create_timer(3.0).timeout
+	if not ending:
+		ending = true
+		
+		gelap.visible = true
+		animation.play("grad")
+		await animation.animation_finished
+		if ending:
+			get_tree().change_scene_to_file("res://scenes/scene_4.tscn")
+		
 
 func buka_dialog(resource: Resource, title: String = "start") -> void:
 	CahayaGlobal.set_dialog_aktif(true)

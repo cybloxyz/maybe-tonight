@@ -1,6 +1,7 @@
 extends StaticBody2D
 
 signal hp_berubah(sisa_hp: int, max_hp: int)
+signal sudah_mati
 
 @onready var anim: AnimatedSprite2D = $Area2D/AnimatedSprite2D
 @onready var area_hit: Area2D = $Area2D
@@ -64,6 +65,7 @@ func terima_damage(jumlah: int = 1):
 				await smoke.animation_finished
 				smoke.queue_free()
 				
+		sudah_mati.emit() # <-- Dipancarkan tepat setelah smoke selesai & fungsi berakhir
 		queue_free()
 
 func siklus_animasi_acak():
