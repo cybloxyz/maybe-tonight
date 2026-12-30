@@ -3,22 +3,31 @@ extends Node2D
 @onready var player1: CharacterBody2D = $Player1
 @onready var player2: CharacterBody2D = $Player2
 @onready var camera: Camera2D = $Camera2D
-@export var gelap: CanvasModulate 
+@export var gelap: CanvasModulate
 @export var lampu: PointLight2D
 @export var animat: AnimationPlayer
 
-
-const DIALOG_OTOMATIS = preload("res://dialogue/init.dialogue")
-
 var active_index: int = 0
+var sudah_aktif: bool = false
 
 func _ready() -> void:
-	
-	# Saling menargetkan satu sama lain
 	player1.target_follow = player2
 	player2.target_follow = player1
-	buka_dialog(DIALOG_OTOMATIS, "start")
 	_set_karakter_aktif(0)
+	if gelap != null and lampu != null:
+		gelap.visible = true
+		lampu.visible = true
+	hidupin()
+
+func hidupin() -> void:
+	if gelap != null and lampu != null:
+		if not sudah_aktif:
+			sudah_aktif = true
+			gelap.visible = false
+			lampu.visible = false
+		
+		
+		
 
 func buka_dialog(resource: Resource, title: String = "start") -> void:
 	CahayaGlobal.set_dialog_aktif(true)
@@ -35,7 +44,6 @@ func _process(delta: float) -> void:
 		active_index = 1 if active_index == 0 else 0
 		_set_karakter_aktif(active_index)
 
-	# Kamera mengikuti karakter yang aktif secara halus
 	var target_cam := player1 if active_index == 0 else player2
 	camera.global_position = camera.global_position.lerp(target_cam.global_position, 10.0 * delta)
 

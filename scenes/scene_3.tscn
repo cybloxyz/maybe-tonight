@@ -301,6 +301,7 @@ position = Vector2(989, 472)
 texture = SubResource("GradientTexture2D_pui1t")
 
 [node name="xtragelap" type="CanvasModulate" parent="." unique_id=653224067]
+visible = false
 color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1042329375]
