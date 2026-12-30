@@ -3,28 +3,29 @@ extends Node2D
 @onready var player1: CharacterBody2D = $Player1
 @onready var player2: CharacterBody2D = $Player2
 @onready var camera: Camera2D = $Camera2D
-@export var gelap: CanvasModulate
-@export var lampu: PointLight2D
-@export var animat: AnimationPlayer
+@onready var gelap: CanvasModulate = $xtragelap
+@onready var lampu: PointLight2D = $PointLight2D
+@onready var animat: AnimationPlayer = $AnimationPlayer
 
 var active_index: int = 0
 var sudah_aktif: bool = false
 
 func _ready() -> void:
+	gelap.visible = true
+	lampu.visible = true
 	player1.target_follow = player2
 	player2.target_follow = player1
 	_set_karakter_aktif(0)
-	if gelap != null and lampu != null:
-		gelap.visible = true
-		lampu.visible = true
+
 	hidupin()
 
 func hidupin() -> void:
-	if gelap != null and lampu != null:
-		if not sudah_aktif:
-			sudah_aktif = true
-			gelap.visible = false
-			lampu.visible = false
+	if not sudah_aktif:
+		sudah_aktif = true
+		animat.play("grad")
+		await animat.animation_finished
+		gelap.visible = false
+		lampu.visible = false
 		
 		
 		
