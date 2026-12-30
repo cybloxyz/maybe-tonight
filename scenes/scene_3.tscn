@@ -118,7 +118,7 @@ tile_set = ExtResource("2_xcvhn")
 [node name="tileup" type="Area2D" parent="." unique_id=580535067]
 
 [node name="tronchung" parent="tileup" unique_id=1989871260 node_paths=PackedStringArray("smoke") instance=ExtResource("4_63cu2")]
-position = Vector2(1015.00006, 500.00003)
+position = Vector2(1015.00006, 493.00003)
 scale = Vector2(0.65, 0.65)
 smoke = NodePath("AnimatedSprite2D2")
 namaanim = "default"
@@ -202,6 +202,7 @@ position = Vector2(582, 729)
 shape = SubResource("RectangleShape2D_087sr")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1716070167 groups=["gelap"]]
+visible = false
 color = Color(0.10747974, 0.10747973, 0.107479684, 1)
 script = ExtResource("7_r2pi8")
 warna_gelap = Color(0.00999507, 0.012762636, 0.036510404, 1)

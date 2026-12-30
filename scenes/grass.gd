@@ -15,7 +15,7 @@ func _ready() -> void:
 	
 func animasi() -> void:
 	# Dipanggil saat kena Player 1 (Yellow)
-	if not sudah_muncul:
+	if not sudah_muncul and not mati:
 		sudah_muncul = true
 		anima.visible = true
 		anima.play("up")
