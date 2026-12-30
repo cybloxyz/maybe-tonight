@@ -7,7 +7,7 @@ signal hp_berubah(sisa_hp: int, max_hp: int)
 @export var smoke: AnimatedSprite2D
 @export var namaanim: String
 
-var max_hp: int = 6
+var max_hp: int = 12
 var hp: int = max_hp
 
 func _ready():
@@ -49,7 +49,7 @@ func siklus_animasi_acak():
 	while is_inside_tree():
 		anim.play("default")
 		
-		var jeda = randf_range(3.0, 8.0)
+		var jeda = randf_range(3.0, 5.0)
 		await get_tree().create_timer(jeda).timeout
 		
 		if not is_inside_tree():

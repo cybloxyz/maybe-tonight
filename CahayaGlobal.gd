@@ -33,6 +33,19 @@ func _ada_torch_menyala() -> bool:
 		if sprite != null and sprite.is_visible_in_tree() and sprite.animation == "idle" and sprite.is_playing():
 			return true
 	return false
+
+func _ada_cahaya() -> bool:
+	for t in get_tree().get_nodes_in_group("onlight"):
+		# 1. Cek langsung lewat variabel 'hitam' yang ada di skrip lampu
+		if "hitam" in t and t.hitam != null and t.hitam.is_visible_in_tree():
+			return true
+		
+		# 2. Cadangan: cari node PointLight2D di dalam area lampu tersebut
+		for child in t.get_children():
+			if child is PointLight2D and child.is_visible_in_tree():
+				return true
+	return false
+
 	
 func _hubungkan_dialogue_manager() -> void:
 	if not DialogueManager.got_dialogue.is_connected(_on_got_dialogue):
@@ -138,6 +151,9 @@ func _process(delta: float) -> void:
 		return
 		
 	if _ada_torch_menyala():
+		return
+	
+	if _ada_cahaya():
 		return
 
 	energi = maxf(energi - laju_turun_per_detik * delta, 0.0)

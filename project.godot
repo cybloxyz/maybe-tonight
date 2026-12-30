@@ -51,6 +51,7 @@ danger=""
 trigger=""
 enemyhit=""
 grass2=""
+onlight=""
 
 [input]
 

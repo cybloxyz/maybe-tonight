@@ -217,6 +217,8 @@ func _mati() -> void:
 	get_tree().call_deferred("reload_current_scene")
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
+	if area.is_in_group("onlight") and area.has_method("hidup"):
+		area.hidup()
 	if area.is_in_group("die"):
 		hp = 0
 		hp_changed.emit(hp, max_hp)
