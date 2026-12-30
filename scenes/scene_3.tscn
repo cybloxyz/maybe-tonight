@@ -261,5 +261,8 @@ shape = SubResource("RectangleShape2D_qkxju")
 position = Vector2(989, 472)
 texture = SubResource("GradientTexture2D_pui1t")
 
+[node name="CanvasModulate2" type="CanvasModulate" parent="." unique_id=653224067]
+color = Color(0, 0, 0, 1)
+
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_entered" from="Area2D2" to="Area2D2" method="_on_body_entered"]
