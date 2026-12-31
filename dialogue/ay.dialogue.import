@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bud301hx75ol1"
+path="res://.godot/imported/ay.dialogue-3ccdd7068a152c8b50b2fe7f193b1f24.tres"
+
+[deps]
+
+source_file="res://dialogue/ay.dialogue"
+dest_files=["res://.godot/imported/ay.dialogue-3ccdd7068a152c8b50b2fe7f193b1f24.tres"]
+
+[params]
+
+defaults=true
