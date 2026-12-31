@@ -44,12 +44,9 @@ func buka_dialog(resource: Resource, title: String = "start") -> void:
 		await DialogueManager.dialogue_ended
 	CahayaGlobal.set_dialog_aktif(false)
 
-
-# Tambahkan variabel ini di bagian atas scene_4.gd bersama variabel lainnya:
 var pakai_kamera_khusus: bool = false
 var posisi_kamera_khusus: Vector2 = Vector2.ZERO
 
-# Ganti fungsi _process(delta) menjadi seperti ini:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ganti_karakter"):
 		active_index = 1 if active_index == 0 else 0
@@ -58,7 +55,6 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(camera):
 		return
 
-	# Jika sedang fokus ke objek khusus (seperti key), arahkan kamera ke sana
 	if pakai_kamera_khusus:
 		camera.global_position = camera.global_position.lerp(posisi_kamera_khusus, 8.0 * delta)
 	else:
@@ -66,7 +62,6 @@ func _process(delta: float) -> void:
 		if is_instance_valid(target_cam):
 			camera.global_position = camera.global_position.lerp(target_cam.global_position, 10.0 * delta)
 
-# Tambahkan 2 fungsi ini di bagian bawah scene_4.gd:
 func fokus_kamera_ke(posisi: Vector2) -> void:
 	posisi_kamera_khusus = posisi
 	pakai_kamera_khusus = true
