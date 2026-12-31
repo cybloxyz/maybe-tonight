@@ -11,6 +11,7 @@ extends Node2D
 @onready var colshape: CollisionShape2D = $areaubah/CollisionShape2D
 
 var WAKTU_TUNGGU: float = 1.2
+static var sudah: bool = false
 
 const DIALOG_OTOMATIS = preload("res://dialogue/scene2.dialogue")
 
@@ -27,7 +28,9 @@ func _ready() -> void:
 	$StaticBody2D4/Torch.hittorch.connect(_atur_tile2.bind(true), CONNECT_DEFERRED)
 	
 	await get_tree().create_timer(WAKTU_TUNGGU).timeout
-	buka_dialog(DIALOG_OTOMATIS, "start")
+	if not sudah:
+		sudah = true
+		buka_dialog(DIALOG_OTOMATIS, "start")
 	_set_karakter_aktif(0)
 
 func buka_dialog(resource: Resource, title: String = "start") -> void:

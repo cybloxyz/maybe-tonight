@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bqrjkp0nj0p5c"
+path="res://.godot/imported/shoc.dialogue-f53c32dcb56fae21eb1d5fcad89803b0.tres"
+
+[deps]
+
+source_file="res://dialogue/shoc.dialogue"
+dest_files=["res://.godot/imported/shoc.dialogue-f53c32dcb56fae21eb1d5fcad89803b0.tres"]
+
+[params]
+
+defaults=true
