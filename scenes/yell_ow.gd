@@ -224,6 +224,9 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 		hp_changed.emit(hp, max_hp)
 		_mati()
 		return
+	if area.is_in_group("plant"):
+		if area.has_method("hidup"):
+			area.hidup()
 
 	if area.is_in_group("grass") and area.has_method("animasi"):
 		area.animasi() 
@@ -275,3 +278,9 @@ func matches_speaker(speaker_name: String) -> bool:
 		if alias.strip_edges().to_lower() == bersih:
 			return true
 	return false
+
+
+func _on_area_2d_area_exited(area: Area2D) -> void:
+	if area.is_in_group("plant"):
+		if area.has_method("mati"):
+			area.mati()

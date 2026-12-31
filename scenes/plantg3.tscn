@@ -100,5 +100,3 @@ position = Vector2(0, -1)
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_pui1t")
 animation = &"up"
-frame = 4
-frame_progress = 1.0

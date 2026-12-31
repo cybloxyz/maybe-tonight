@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b8mds6fdfhefg"]
 
 [ext_resource type="Texture2D" uid="uid://b6da0w2fjvpvc" path="res://assets/Plants/Plant.png" id="1_5icph"]
+[ext_resource type="Script" uid="uid://b0611nw6gl78p" path="res://scenes/plants2.gd" id="1_pgh1e"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b7v4i"]
 radius = 22.0
@@ -89,7 +90,8 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="Area2D" type="Area2D" unique_id=1076411123]
+[node name="Area2D" type="Area2D" unique_id=1076411123 groups=["plant"]]
+script = ExtResource("1_pgh1e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1197212568]
 shape = SubResource("CapsuleShape2D_b7v4i")
