@@ -6,6 +6,8 @@ extends Node2D
 @onready var gelap: CanvasModulate = $xtragelap
 @onready var lampu: PointLight2D = $PointLight2D
 @onready var animat: AnimationPlayer = $AnimationPlayer
+@export var RESOUCE: DialogueResource
+@onready var judul: String = "start"
 
 var active_index: int = 0
 var sudah_aktif: bool = false
@@ -13,8 +15,8 @@ var sudah_aktif: bool = false
 func _ready() -> void:
 	gelap.visible = true
 	lampu.visible = true
-	player1.target_follow = player2
-	player2.target_follow = player1
+	player1.target_follow = null
+	player2.target_follow = null
 	_set_karakter_aktif(0)
 
 	hidupin()
@@ -27,7 +29,9 @@ func hidupin() -> void:
 		gelap.visible = false
 		lampu.visible = false
 		
-		
+		await get_tree().create_timer(1.0).timeout
+		if RESOUCE != null:
+			buka_dialog(RESOUCE, judul)
 		
 
 func buka_dialog(resource: Resource, title: String = "start") -> void:

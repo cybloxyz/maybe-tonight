@@ -119,6 +119,7 @@ position = Vector2(528, 339)
 position = Vector2(34, 124.99999)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
+speaker_names = Array[String](["Yellow", "Yell-o"])
 
 [node name="grass2" parent="." unique_id=193448961 groups=["grass"] instance=ExtResource("8_7182s")]
 position = Vector2(488, 339)

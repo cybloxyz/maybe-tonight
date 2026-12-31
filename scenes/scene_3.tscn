@@ -204,6 +204,7 @@ position = Vector2(-1722, 536.99994)
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 2
 max_hp = 6
+speaker_names = Array[String](["Yellow", "Yell-o"])
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1270308487]
 position = Vector2(141, 510.99997)

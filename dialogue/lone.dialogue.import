@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://b35psv06q4ldx"
+path="res://.godot/imported/lone.dialogue-1ee8a8d9995b606f9594d8f59d49b2b2.tres"
+
+[deps]
+
+source_file="res://dialogue/lone.dialogue"
+dest_files=["res://.godot/imported/lone.dialogue-1ee8a8d9995b606f9594d8f59d49b2b2.tres"]
+
+[params]
+
+defaults=true
