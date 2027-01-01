@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-@onready var tombol_buku: TextureButton = $TombolBuku
+@onready var tombol_buku: TextureButton = $TextureButton
 @onready var buku_ui: CanvasLayer = $UI
 @onready var konten_buku: Control = $UI/halamanUI
 

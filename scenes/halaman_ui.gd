@@ -28,6 +28,8 @@ signal tutup_diminta
 var posisi_awal_x: Array[float] = []
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	
 	if tombol_keluar != null:
 		tombol_keluar.pivot_offset = tombol_keluar.size / 2.0
 		if not tombol_keluar.pressed.is_connected(_on_tombol_keluar_pressed):
