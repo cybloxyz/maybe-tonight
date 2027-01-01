@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://cwj3sththbm73"]
 
-[ext_resource type="Texture2D" uid="uid://cregeki3darcu" path="res://assets/UI assets pack 2/UI books & more.png" id="1_dj8aq"]
 [ext_resource type="Texture2D" uid="uid://boagopfhb41hd" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/PNG Spritesheet/Map SpriteSheet.png" id="1_ro3t7"]
+[ext_resource type="Script" uid="uid://dofttarudeacl" path="res://scenes/halaman_ui.gd" id="1_ua6yw"]
+[ext_resource type="LabelSettings" uid="uid://du2pcmys6tw3l" path="res://font/48c.tres" id="2_5en4g"]
+[ext_resource type="Texture2D" uid="uid://dmfccs88efav4" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Tabs Animation/2.png" id="3_ua6yw"]
+[ext_resource type="Texture2D" uid="uid://bj0kvdv1f72cw" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Tabs Animation/1.png" id="5_75u2n"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_08bal"]
-atlas = ExtResource("1_dj8aq")
-region = Rect2(91.6156, 288.02902, 15.464775, 15.945007)
+[node name="UI" type="CanvasLayer" unique_id=1404416277]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1404416277]
-
-[node name="Control" type="Control" parent="." unique_id=218939252]
+[node name="halamanUI" type="Control" parent="." unique_id=218939252]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,8 +17,25 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+script = ExtResource("1_ua6yw")
 
-[node name="hal1" type="Control" parent="Control" unique_id=1156342359]
+[node name="base" type="NinePatchRect" parent="halamanUI" unique_id=1386199717]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -338.0
+offset_top = -271.0
+offset_right = 338.0
+offset_bottom = 271.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ro3t7")
+region_rect = Rect2(48.25641, 479.84616, 494.9743, 356.6154)
+
+[node name="hal1" type="Control" parent="halamanUI" unique_id=1156342359]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,47 +43,189 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NinePatchRect2" type="NinePatchRect" parent="Control/hal1" unique_id=1386199717]
+[node name="Label" type="Label" parent="halamanUI/hal1" unique_id=1335288426]
 layout_mode = 0
-offset_left = 185.0
-offset_top = 72.0
-offset_right = 861.0
-offset_bottom = 614.0
-texture = ExtResource("1_ro3t7")
-region_rect = Rect2(48.25641, 479.84616, 494.9743, 356.6154)
+offset_left = 409.0
+offset_top = 117.0
+offset_right = 571.0
+offset_bottom = 159.0
+text = "STATUS"
+label_settings = ExtResource("2_5en4g")
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Control/hal1" unique_id=2062982571]
-visible = false
+[node name="hal2" type="Control" parent="halamanUI" unique_id=448017943]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -324.5
-offset_top = -210.5
-offset_right = 324.5
-offset_bottom = 210.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_dj8aq")
-region_rect = Rect2(16, 175.03348, 96.00604, 48.94365)
-patch_margin_top = 1
 
-[node name="TextureRect" type="TextureRect" parent="Control/hal1" unique_id=1471418346]
-visible = false
+[node name="Label" type="Label" parent="halamanUI/hal2" unique_id=606508978]
 layout_mode = 0
-offset_left = 887.0
-offset_top = 178.0
-offset_right = 920.0
-offset_bottom = 217.0
-texture = SubResource("AtlasTexture_08bal")
+offset_left = 409.0
+offset_top = 117.0
+offset_right = 571.0
+offset_bottom = 159.0
+text = "ENVIRONMENT"
+label_settings = ExtResource("2_5en4g")
 
-[node name="TextureRect2" type="TextureRect" parent="Control/hal1" unique_id=1521438866]
-visible = false
+[node name="hal3" type="Control" parent="halamanUI" unique_id=2006523461]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="halamanUI/hal3" unique_id=1419344675]
 layout_mode = 0
-offset_left = 913.0
-offset_top = 178.0
-offset_right = 946.0
-offset_bottom = 217.0
-texture = SubResource("AtlasTexture_08bal")
+offset_left = 409.0
+offset_top = 117.0
+offset_right = 571.0
+offset_bottom = 159.0
+text = "STORAGE"
+label_settings = ExtResource("2_5en4g")
+
+[node name="hal4" type="Control" parent="halamanUI" unique_id=1215780013]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="halamanUI/hal4" unique_id=1640401224]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 117.0
+offset_right = 571.0
+offset_bottom = 159.0
+text = "MISSION"
+label_settings = ExtResource("2_5en4g")
+
+[node name="hal5" type="Control" parent="halamanUI" unique_id=468988775]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="halamanUI/hal5" unique_id=165601877]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 117.0
+offset_right = 571.0
+offset_bottom = 159.0
+text = "JOURNEY"
+label_settings = ExtResource("2_5en4g")
+
+[node name="hal6" type="Control" parent="halamanUI" unique_id=653291166]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="halamanUI/hal6" unique_id=1006670904]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 117.0
+offset_right = 571.0
+offset_bottom = 159.0
+text = "MAP"
+label_settings = ExtResource("2_5en4g")
+
+[node name="hal7" type="Control" parent="halamanUI" unique_id=152266394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="halamanUI/hal7" unique_id=1935585615]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 117.0
+offset_right = 571.0
+offset_bottom = 159.0
+text = "SETTING"
+label_settings = ExtResource("2_5en4g")
+
+[node name="ButtonArray" type="Control" parent="halamanUI" unique_id=118974697]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="hal1" type="TextureButton" parent="halamanUI/ButtonArray" unique_id=289336536]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 154.0
+offset_right = 303.0
+offset_bottom = 220.0
+texture_normal = ExtResource("3_ua6yw")
+texture_hover = ExtResource("5_75u2n")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="hal2" type="TextureButton" parent="halamanUI/ButtonArray" unique_id=182245058]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 206.0
+offset_right = 303.0
+offset_bottom = 272.0
+texture_normal = ExtResource("3_ua6yw")
+texture_hover = ExtResource("5_75u2n")
+stretch_mode = 0
+
+[node name="hal3" type="TextureButton" parent="halamanUI/ButtonArray" unique_id=489155285]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 258.0
+offset_right = 303.0
+offset_bottom = 324.0
+texture_normal = ExtResource("3_ua6yw")
+texture_hover = ExtResource("5_75u2n")
+stretch_mode = 0
+
+[node name="hal4" type="TextureButton" parent="halamanUI/ButtonArray" unique_id=1881536301]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 310.0
+offset_right = 303.0
+offset_bottom = 376.0
+texture_normal = ExtResource("3_ua6yw")
+texture_hover = ExtResource("5_75u2n")
+stretch_mode = 0
+
+[node name="hal5" type="TextureButton" parent="halamanUI/ButtonArray" unique_id=1913675746]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 362.0
+offset_right = 303.0
+offset_bottom = 428.0
+texture_normal = ExtResource("3_ua6yw")
+texture_hover = ExtResource("5_75u2n")
+stretch_mode = 0
+
+[node name="hal6" type="TextureButton" parent="halamanUI/ButtonArray" unique_id=2009237318]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 414.0
+offset_right = 303.0
+offset_bottom = 480.0
+texture_normal = ExtResource("3_ua6yw")
+texture_hover = ExtResource("5_75u2n")
+stretch_mode = 0
+
+[node name="hal7" type="TextureButton" parent="halamanUI/ButtonArray" unique_id=1681118704]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 466.0
+offset_right = 303.0
+offset_bottom = 532.0
+texture_normal = ExtResource("3_ua6yw")
+texture_hover = ExtResource("5_75u2n")
+stretch_mode = 0
