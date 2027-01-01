@@ -5,6 +5,7 @@
 [ext_resource type="LabelSettings" uid="uid://du2pcmys6tw3l" path="res://font/48c.tres" id="2_5en4g"]
 [ext_resource type="Texture2D" uid="uid://dmfccs88efav4" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Tabs Animation/2.png" id="3_ua6yw"]
 [ext_resource type="Texture2D" uid="uid://bj0kvdv1f72cw" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Tabs Animation/1.png" id="5_75u2n"]
+[ext_resource type="Texture2D" uid="uid://c0acl2rhvdthi" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Signs/2.png" id="6_3wlde"]
 
 [node name="UI" type="CanvasLayer" unique_id=1404416277]
 
@@ -228,4 +229,13 @@ offset_right = 303.0
 offset_bottom = 532.0
 texture_normal = ExtResource("3_ua6yw")
 texture_hover = ExtResource("5_75u2n")
+stretch_mode = 0
+
+[node name="keluar" type="TextureButton" parent="halamanUI" unique_id=1300855954]
+layout_mode = 0
+offset_left = 763.0
+offset_top = 455.0
+offset_right = 822.0
+offset_bottom = 514.0
+texture_normal = ExtResource("6_3wlde")
 stretch_mode = 0
