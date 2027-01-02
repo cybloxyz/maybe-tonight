@@ -4,9 +4,14 @@
 [ext_resource type="Script" uid="uid://dofttarudeacl" path="res://scenes/halaman_ui.gd" id="1_ua6yw"]
 [ext_resource type="LabelSettings" uid="uid://du2pcmys6tw3l" path="res://font/48c.tres" id="2_5en4g"]
 [ext_resource type="Texture2D" uid="uid://dmfccs88efav4" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Tabs Animation/2.png" id="3_ua6yw"]
+[ext_resource type="Texture2D" uid="uid://c77jjr2xq74y1" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Decoration/1.png" id="4_w7enk"]
 [ext_resource type="Texture2D" uid="uid://b6da0w2fjvpvc" path="res://assets/Plants/Plant.png" id="4_xpksx"]
 [ext_resource type="Texture2D" uid="uid://bj0kvdv1f72cw" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Tabs Animation/1.png" id="5_75u2n"]
+[ext_resource type="LabelSettings" uid="uid://c80txpwqmesxs" path="res://tress/24c.tres" id="5_aputy"]
 [ext_resource type="Texture2D" uid="uid://c0acl2rhvdthi" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Signs/2.png" id="6_3wlde"]
+[ext_resource type="LabelSettings" uid="uid://bx6b5q56xjyep" path="res://tress/18c.tres" id="7_5sqrc"]
+[ext_resource type="FontFile" uid="uid://c2q30pxhb81hh" path="res://assets/webfontkit-BoldPixels/BoldPixels.otf" id="7_7paak"]
+[ext_resource type="LabelSettings" uid="uid://c1n6myc4ncpdd" path="res://tress/10c.tres" id="8_ilk7v"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3wlde"]
 texture = ExtResource("1_ro3t7")
@@ -7339,6 +7344,10 @@ texture = ExtResource("1_ro3t7")
 [sub_resource type="TileSet" id="TileSet_pui1t"]
 sources/0 = SubResource("TileSetAtlasSource_3wlde")
 
+[sub_resource type="LabelSettings" id="LabelSettings_pui1t"]
+font = ExtResource("7_7paak")
+font_color = Color(0.78, 0, 0, 1)
+
 [node name="UI" type="CanvasLayer" unique_id=1404416277]
 
 [node name="halamanUI" type="Control" parent="." unique_id=218939252]
@@ -7398,12 +7407,300 @@ grow_vertical = 2
 tile_map_data = PackedByteArray("AAAdABAAAAAIAIQAABAdABEAAAAIAIYAABAdABIAAAAIAIYAABAdABMAAAAIAIYAABAdABQAAAAIAIYAABAdABUAAAAIAIYAABAdABYAAAAIAIYAABAdABcAAAAIAIYAABAdABgAAAAIAIYAABAdABkAAAAIAIYAABAdABoAAAAIAIYAABAeABAAAAAGAIQAAAAeABEAAAAGAIYAAAAeABIAAAAGAIYAAAAeABMAAAAGAIYAAAAeABQAAAAGAIYAAAAeABUAAAAGAIYAAAAeABYAAAAGAIYAAAAeABcAAAAGAIYAAAAeABgAAAAGAIYAAAAeABkAAAAGAIYAAAAeABoAAAAGAIYAAAAfABAAAAAGAIQAAAAfABEAAAAGAIYAAAAfABIAAAAGAIYAAAAfABMAAAAGAIYAAAAfABQAAAAGAIYAAAAfABUAAAAGAIYAAAAfABYAAAAGAIYAAAAfABcAAAAGAIYAAAAfABgAAAAGAIYAAAAfABkAAAAGAIYAAAAfABoAAAAGAIYAAAAgABAAAAAGAIQAAAAgABEAAAAGAIYAAAAgABIAAAAGAIYAAAAgABMAAAAGAIYAAAAgABQAAAAGAIYAAAAgABUAAAAGAIYAAAAgABYAAAAGAIYAAAAgABcAAAAGAIYAAAAgABgAAAAGAIYAAAAgABkAAAAGAIYAAAAgABoAAAAGAIYAAAAhABAAAAAGAIQAAAAhABEAAAAGAIYAAAAhABIAAAAGAIYAAAAhABMAAAAGAIYAAAAhABQAAAAGAIYAAAAhABUAAAAGAIYAAAAhABYAAAAGAIYAAAAhABcAAAAGAIYAAAAhABgAAAAGAIYAAAAhABkAAAAGAIYAAAAhABoAAAAGAIYAAAAiABAAAAAGAIQAAAAiABEAAAAGAIYAAAAiABIAAAAGAIYAAAAiABMAAAAGAIYAAAAiABQAAAAGAIYAAAAiABUAAAAGAIYAAAAiABYAAAAGAIYAAAAiABcAAAAGAIYAAAAiABgAAAAGAIYAAAAiABkAAAAGAIYAAAAiABoAAAAGAIYAAAAjABAAAAAGAIQAAAAjABEAAAAGAIYAAAAjABIAAAAGAIYAAAAjABMAAAAGAIYAAAAjABQAAAAGAIYAAAAjABUAAAAGAIYAAAAjABYAAAAGAIYAAAAjABcAAAAGAIYAAAAjABgAAAAGAIYAAAAjABkAAAAGAIYAAAAjABoAAAAGAIYAAAAkABAAAAAGAIQAAAAkABEAAAAGAIYAAAAkABIAAAAGAIYAAAAkABMAAAAGAIYAAAAkABQAAAAGAIYAAAAkABUAAAAGAIYAAAAkABYAAAAGAIYAAAAkABcAAAAGAIYAAAAkABgAAAAGAIYAAAAkABkAAAAGAIYAAAAkABoAAAAGAIYAAAAlABAAAAAGAIQAAAAlABEAAAAGAIYAAAAlABIAAAAGAIYAAAAlABMAAAAGAIYAAAAlABQAAAAGAIYAAAAlABUAAAAGAIYAAAAlABYAAAAGAIYAAAAlABcAAAAGAIYAAAAlABgAAAAGAIYAAAAlABkAAAAGAIYAAAAlABoAAAAGAIYAAAAmABAAAAAGAIQAAAAmABEAAAAGAIYAAAAmABIAAAAGAIYAAAAmABMAAAAGAIYAAAAmABQAAAAGAIYAAAAmABUAAAAGAIYAAAAmABYAAAAGAIYAAAAmABcAAAAGAIYAAAAmABgAAAAGAIYAAAAmABkAAAAGAIYAAAAmABoAAAAGAIYAAAAnABAAAAAIAIQAAAAnABEAAAAIAIYAAAAnABIAAAAIAIYAAAAnABMAAAAIAIYAAAAnABQAAAAIAIYAAAAnABUAAAAIAIYAAAAnABYAAAAIAIYAAAAnABcAAAAIAIYAAAAnABgAAAAIAIYAAAAnABkAAAAIAIYAAAAnABoAAAAIAIYAAAAdABsAAAAIAIgAABAeABsAAAAGAIgAAAAfABsAAAAGAIgAABAgABsAAAAGAIgAAAAhABsAAAAGAIgAAAAiABsAAAAGAIgAAAAjABsAAAAGAIgAAAAkABsAAAAGAIgAAAAlABsAAAAGAIgAAAAmABsAAAAGAIgAAAAnABsAAAAIAIgAAAAaAAgAAAAIAIQAABAaAAkAAAAIAIYAABAaAAoAAAAIAIYAABAaAAsAAAAIAIgAABAbAAgAAAAGAIQAAAAbAAkAAAAGAIYAAAAbAAoAAAAGAIYAAAAbAAsAAAAGAIgAAAAcAAgAAAAGAIQAAAAcAAkAAAAGAIYAAAAcAAoAAAAGAIYAAAAcAAsAAAAGAIgAAAAdAAgAAAAIAIQAAAAdAAkAAAAIAIYAAAAdAAoAAAAIAIYAAAAdAAsAAAAIAIgAAAA=")
 tile_set = SubResource("TileSet_pui1t")
 
-[node name="Sprite2D" type="Sprite2D" parent="halamanUI/hal2" unique_id=513069441]
-position = Vector2(448.00003, 159)
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2" unique_id=1023853150]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 182.0
+offset_right = 536.0
+offset_bottom = 222.0
+texture = ExtResource("4_w7enk")
+expand_mode = 1
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2" unique_id=1332731111]
+layout_mode = 0
+offset_left = 571.0
+offset_top = 182.0
+offset_right = 695.0
+offset_bottom = 222.0
+texture = ExtResource("4_w7enk")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2" unique_id=984188541]
+layout_mode = 0
+offset_left = 412.0
+offset_top = 182.0
+offset_right = 671.0
+offset_bottom = 222.0
+texture = ExtResource("4_w7enk")
+expand_mode = 1
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2" unique_id=1865090801]
+layout_mode = 0
+offset_left = 482.0
+offset_top = 136.0
+offset_right = 606.0
+offset_bottom = 163.0
+texture = ExtResource("4_w7enk")
+expand_mode = 1
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2" unique_id=855298456]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 135.0
+offset_right = 664.0
+offset_bottom = 164.0
+texture = ExtResource("4_w7enk")
+expand_mode = 1
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2" unique_id=1985278019]
+layout_mode = 0
+offset_left = 596.0
+offset_top = 226.0
+offset_right = 658.0
+offset_bottom = 249.0
+texture = ExtResource("4_w7enk")
+expand_mode = 1
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2" unique_id=1215523694]
+layout_mode = 0
+offset_left = 444.0
+offset_top = 226.0
+offset_right = 506.0
+offset_bottom = 249.0
+texture = ExtResource("4_w7enk")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="halamanUI/hal2" unique_id=500097321]
+layout_mode = 0
+offset_left = 509.0
+offset_top = 227.0
+offset_right = 628.0
+offset_bottom = 250.0
+text = "Vicinity"
+label_settings = ExtResource("5_aputy")
+
+[node name="p1" type="Control" parent="halamanUI/hal2" unique_id=2051843024]
+visible = false
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 410.0
+offset_top = -203.0
+offset_right = -454.0
+offset_bottom = -114.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="pic" type="Sprite2D" parent="halamanUI/hal2/p1" unique_id=1046412567]
+position = Vector2(38.25, 38)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("4_xpksx")
 region_enabled = true
 region_rect = Rect2(35, 258, 27, 29)
+
+[node name="title" type="Label" parent="halamanUI/hal2/p1" unique_id=1579003871]
+layout_mode = 0
+offset_left = 76.25
+offset_top = 12.0
+offset_right = 1228.25
+offset_bottom = 29.0
+text = "RedNeck"
+label_settings = ExtResource("7_5sqrc")
+
+[node name="desc" type="Label" parent="halamanUI/hal2/p1" unique_id=1552126774]
+layout_mode = 0
+offset_left = 76.25
+offset_top = 34.0
+offset_right = 1228.25
+offset_bottom = 55.0
+text = "desciption goes here but i have no idea for now 
+so lemme just write this unnecessary thing"
+label_settings = ExtResource("8_ilk7v")
+
+[node name="stat" type="Label" parent="halamanUI/hal2/p1" unique_id=74651089]
+layout_mode = 0
+offset_left = 138.25
+offset_top = 14.0
+offset_right = 1290.25
+offset_bottom = 28.0
+text = "[DANGEROUS]"
+label_settings = SubResource("LabelSettings_pui1t")
+
+[node name="p2" type="Control" parent="halamanUI/hal2" unique_id=583751889]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="pic" type="Sprite2D" parent="halamanUI/hal2/p2" unique_id=96163745]
+position = Vector2(448.00003, 159)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_xpksx")
+region_enabled = true
+region_rect = Rect2(32, 161, 30, 30)
+
+[node name="title" type="Label" parent="halamanUI/hal2/p2" unique_id=35998624]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 132.0
+offset_right = 567.0
+offset_bottom = 155.0
+text = "NoCrown"
+label_settings = ExtResource("7_5sqrc")
+
+[node name="desc" type="Label" parent="halamanUI/hal2/p2" unique_id=550313969]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 156.0
+offset_right = 691.0
+offset_bottom = 179.0
+text = "desciption goes here but i have no idea for now 
+so lemme just write this unnecessary thing"
+label_settings = ExtResource("8_ilk7v")
+
+[node name="stat" type="Label" parent="halamanUI/hal2/p2" unique_id=1761408743]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 134.0
+offset_right = 642.0
+offset_bottom = 157.0
+text = "[DANGEROUS]"
+label_settings = SubResource("LabelSettings_pui1t")
+
+[node name="p3" type="Panel" parent="halamanUI/hal2" unique_id=1043205844]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="pic" type="Sprite2D" parent="halamanUI/hal2/p3" unique_id=327812031]
+position = Vector2(448.00003, 159)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_xpksx")
+region_enabled = true
+region_rect = Rect2(738, 6, 28, 25)
+
+[node name="title" type="Label" parent="halamanUI/hal2/p3" unique_id=12866054]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 132.0
+offset_right = 567.0
+offset_bottom = 155.0
+text = "Weeyrd"
+label_settings = ExtResource("7_5sqrc")
+
+[node name="desc" type="Label" parent="halamanUI/hal2/p3" unique_id=1257575125]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 156.0
+offset_right = 691.0
+offset_bottom = 179.0
+text = "desciption goes here but i have no idea for now 
+so lemme just write this unnecessary thing"
+label_settings = ExtResource("8_ilk7v")
+
+[node name="stat" type="Label" parent="halamanUI/hal2/p3" unique_id=324783008]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 134.0
+offset_right = 631.0
+offset_bottom = 157.0
+theme_override_colors/font_color = Color(0.7771272, 0.54069525, 0.15461022, 1)
+theme_override_fonts/font = ExtResource("7_7paak")
+theme_override_font_sizes/font_size = 16
+text = "[UNKNOWN]"
+
+[node name="p4" type="Panel" parent="halamanUI/hal2" unique_id=276227670]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="pic" type="Sprite2D" parent="halamanUI/hal2/p4" unique_id=2062881598]
+position = Vector2(448.00003, 159)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_xpksx")
+region_enabled = true
+region_rect = Rect2(228, 48, 25, 15)
+
+[node name="title" type="Label" parent="halamanUI/hal2/p4" unique_id=1840426077]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 132.0
+offset_right = 567.0
+offset_bottom = 155.0
+text = "Lil NoCrown"
+label_settings = ExtResource("7_5sqrc")
+
+[node name="desc" type="Label" parent="halamanUI/hal2/p4" unique_id=1474744585]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 156.0
+offset_right = 691.0
+offset_bottom = 179.0
+text = "desciption goes here but i have no idea for now 
+so lemme just write this unnecessary thing"
+label_settings = ExtResource("8_ilk7v")
+
+[node name="stat" type="Label" parent="halamanUI/hal2/p4" unique_id=2023307306]
+layout_mode = 0
+offset_left = 584.0
+offset_top = 134.0
+offset_right = 675.0
+offset_bottom = 157.0
+theme_override_colors/font_color = Color(0, 0.6, 0.17999998, 1)
+theme_override_fonts/font = ExtResource("7_7paak")
+theme_override_font_sizes/font_size = 16
+text = "[SAFE]"
+
+[node name="p5" type="Panel" parent="halamanUI/hal2" unique_id=1991461286]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="pic" type="Sprite2D" parent="halamanUI/hal2/p5" unique_id=973081037]
+position = Vector2(448.00003, 159)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_xpksx")
+region_enabled = true
+region_rect = Rect2(4, 112, 25, 15)
+
+[node name="title" type="Label" parent="halamanUI/hal2/p5" unique_id=67437886]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 132.0
+offset_right = 567.0
+offset_bottom = 155.0
+text = "Lil RedNeck"
+label_settings = ExtResource("7_5sqrc")
+
+[node name="desc" type="Label" parent="halamanUI/hal2/p5" unique_id=1977292118]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 156.0
+offset_right = 691.0
+offset_bottom = 179.0
+text = "desciption goes here but i have no idea for now 
+so lemme just write this unnecessary thing"
+label_settings = ExtResource("8_ilk7v")
+
+[node name="stat" type="Label" parent="halamanUI/hal2/p5" unique_id=2082522534]
+layout_mode = 0
+offset_left = 582.0
+offset_top = 134.0
+offset_right = 673.0
+offset_bottom = 157.0
+theme_override_colors/font_color = Color(0, 0.6, 0.17999998, 1)
+theme_override_fonts/font = ExtResource("7_7paak")
+theme_override_font_sizes/font_size = 16
+text = "[SAFE]"
+
+[node name="VScrollBar" type="VScrollBar" parent="halamanUI/hal2" unique_id=432910746]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
 
 [node name="hal3" type="Control" parent="halamanUI" unique_id=2006523461]
 visible = false
