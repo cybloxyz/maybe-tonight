@@ -1,0 +1,25 @@
+[gd_resource type="Theme" format=3 uid="uid://crwggfsbuh4e1"]
+
+[ext_resource type="Texture2D" uid="uid://dbbid27esta6w" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Buttons & Holders/39.png" id="1_iag8n"]
+[ext_resource type="FontFile" uid="uid://c2q30pxhb81hh" path="res://assets/webfontkit-BoldPixels/BoldPixels.otf" id="2_cbxmo"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o5ifv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("1_iag8n")
+texture_margin_top = 4.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s2vcx"]
+texture = ExtResource("1_iag8n")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_38m54"]
+texture = ExtResource("1_iag8n")
+
+[resource]
+default_font = ExtResource("2_cbxmo")
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_o5ifv")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_s2vcx")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_38m54")
