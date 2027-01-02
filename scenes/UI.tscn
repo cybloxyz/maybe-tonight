@@ -7568,9 +7568,9 @@ offset_bottom = 157.0
 text = "[DANGEROUS]"
 label_settings = SubResource("LabelSettings_pui1t")
 
-[node name="p3" type="Panel" parent="halamanUI/hal2" unique_id=1043205844]
+[node name="p3" type="Control" parent="halamanUI/hal2" unique_id=1913743442]
 visible = false
-layout_mode = 0
+anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
@@ -7611,9 +7611,9 @@ theme_override_fonts/font = ExtResource("7_7paak")
 theme_override_font_sizes/font_size = 16
 text = "[UNKNOWN]"
 
-[node name="p4" type="Panel" parent="halamanUI/hal2" unique_id=276227670]
+[node name="p4" type="Control" parent="halamanUI/hal2" unique_id=395935392]
 visible = false
-layout_mode = 0
+anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
@@ -7654,9 +7654,9 @@ theme_override_fonts/font = ExtResource("7_7paak")
 theme_override_font_sizes/font_size = 16
 text = "[SAFE]"
 
-[node name="p5" type="Panel" parent="halamanUI/hal2" unique_id=1991461286]
+[node name="p5" type="Control" parent="halamanUI/hal2" unique_id=272079166]
 visible = false
-layout_mode = 0
+anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
@@ -7701,6 +7701,11 @@ text = "[SAFE]"
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/VScrollBar" unique_id=1207405509]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="hal3" type="Control" parent="halamanUI" unique_id=2006523461]
 visible = false
