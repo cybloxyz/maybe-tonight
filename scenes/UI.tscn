@@ -12,6 +12,10 @@
 [ext_resource type="LabelSettings" uid="uid://bx6b5q56xjyep" path="res://tress/18c.tres" id="7_5sqrc"]
 [ext_resource type="FontFile" uid="uid://c2q30pxhb81hh" path="res://assets/webfontkit-BoldPixels/BoldPixels.otf" id="7_7paak"]
 [ext_resource type="LabelSettings" uid="uid://c1n6myc4ncpdd" path="res://tress/10c.tres" id="8_ilk7v"]
+[ext_resource type="Texture2D" uid="uid://c0tdi5ot22hdl" path="res://tress/atlasui.tres" id="10_ilk7v"]
+[ext_resource type="Texture2D" uid="uid://dbbid27esta6w" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Buttons & Holders/39.png" id="10_mhjpf"]
+[ext_resource type="Texture2D" uid="uid://c58i3t7odpynk" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Buttons & Holders/25.png" id="11_flkkw"]
+[ext_resource type="Texture2D" uid="uid://bgk1bdtx6hjus" path="res://assets/Pocket inventory series #2 Pixel Map/Pocket inventory series #2 Pixel Map v1.1/Sprites/Sprites/Buttons & Holders/8.png" id="12_flkkw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3wlde"]
 texture = ExtResource("1_ro3t7")
@@ -7348,6 +7352,39 @@ sources/0 = SubResource("TileSetAtlasSource_3wlde")
 font = ExtResource("7_7paak")
 font_color = Color(0.78, 0, 0, 1)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o5ifv"]
+content_margin_left = 42.0
+texture = ExtResource("10_mhjpf")
+texture_margin_left = 66.0
+texture_margin_top = 19.0
+texture_margin_right = 92.0
+texture_margin_bottom = 46.0
+expand_margin_left = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s2vcx"]
+texture = ExtResource("10_mhjpf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_38m54"]
+texture = ExtResource("10_mhjpf")
+
+[sub_resource type="Theme" id="Theme_4dthu"]
+default_font = ExtResource("7_7paak")
+VScrollBar/styles/grabber = SubResource("StyleBoxTexture_o5ifv")
+VScrollBar/styles/grabber_highlight = SubResource("StyleBoxTexture_s2vcx")
+VScrollBar/styles/grabber_pressed = SubResource("StyleBoxTexture_38m54")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r4sp"]
+atlas = ExtResource("1_ro3t7")
+region = Rect2(96, 2112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pui1t"]
+atlas = ExtResource("1_ro3t7")
+region = Rect2(128, 2112, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkxju"]
+atlas = ExtResource("1_ro3t7")
+region = Rect2(64, 2176, 16, 16)
+
 [node name="UI" type="CanvasLayer" unique_id=1404416277]
 
 [node name="halamanUI" type="Control" parent="." unique_id=218939252]
@@ -7697,15 +7734,967 @@ theme_override_fonts/font = ExtResource("7_7paak")
 theme_override_font_sizes/font_size = 16
 text = "[SAFE]"
 
-[node name="VScrollBar" type="VScrollBar" parent="halamanUI/hal2" unique_id=432910746]
+[node name="ScrollContainer" type="ScrollContainer" parent="halamanUI/hal2" unique_id=1795363176]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 468.0
+offset_top = 257.0
+offset_right = 651.0
+offset_bottom = 445.0
+theme = SubResource("Theme_4dthu")
+horizontal_scroll_mode = 0
 
-[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/VScrollBar" unique_id=1207405509]
+[node name="VBoxContainer" type="VBoxContainer" parent="halamanUI/hal2/ScrollContainer" unique_id=930430318]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1391965190]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton" unique_id=983617077]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=2079224996]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=2047267031]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=964549911]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=72642538]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=1767013840]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=1595702478]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=735431870]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=36087875]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=1328375555]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=1840187958]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=795145558]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=1110749849]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=1879203394]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=1832555050]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=922790831]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=136062658]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=2055081793]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=1406998683]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=2077405096]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton/GridContainer" unique_id=887436991]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton2" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1726021339]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2" unique_id=2104517908]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1713925264]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1813959919]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=584166856]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=973812852]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=2004580797]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1827501312]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=639334095]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=113017131]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=735461909]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1748471930]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=984285455]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1651272537]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=421564632]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=375311828]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1159076682]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1876314432]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1721510033]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1771744096]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1063862753]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton2/GridContainer" unique_id=1904560876]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton3" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1684741057]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3" unique_id=849710312]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1473619499]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1551688234]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1667659317]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=547425283]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=726809235]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1603801241]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1522710104]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=967463000]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=2074295235]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1746345807]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=106375393]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1477107024]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1592669141]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1890832043]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1454447455]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=506824498]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1868083345]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=1125761271]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=687841156]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton3/GridContainer" unique_id=129548455]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton4" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1148058167]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4" unique_id=2139407023]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=301691508]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=206027513]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=1186941110]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=950604212]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=833306444]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=45291023]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=816364034]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=1837974484]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=558973370]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=780996869]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=946362755]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=1636490874]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=1900327973]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=685218906]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=2147228322]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=1457287396]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=1713281457]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=1052160264]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=618785913]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton4/GridContainer" unique_id=809945540]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton5" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1449743616]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5" unique_id=1387438658]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1357345153]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1475844066]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1243310197]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1377092250]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1214899943]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1096026511]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1831743222]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1205170576]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1733037822]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=2087017591]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1988809200]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1944648535]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=2098362009]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=99034822]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1150961089]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1753953878]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=963448898]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=208105364]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=502377907]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton5/GridContainer" unique_id=1268447074]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton6" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1704243299]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6" unique_id=1893006799]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=423592798]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1490855534]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=136983631]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=387678564]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1255651092]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1674098079]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=726313833]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1163550892]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1538606220]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1731340096]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=914227604]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1206778503]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=473084449]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1911122393]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1809187041]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1037857517]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=745988183]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=1757575576]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=832474573]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton6/GridContainer" unique_id=147913786]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton7" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1330782479]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7" unique_id=1028285340]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1522860463]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1646283730]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1419713745]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1908175228]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=230863348]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1963434381]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1362321477]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=2026797611]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1067853444]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=263689424]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1935705227]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=529017836]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1951952520]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1130666646]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=845488353]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=869452166]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=2137565683]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1761402934]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1960936547]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton7/GridContainer" unique_id=1786118197]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton8" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1083986904]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8" unique_id=280242208]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=402038657]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1826217527]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1613651195]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1723152539]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=207112532]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1321041379]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1587870875]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=54299867]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1490242632]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1252252318]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1238424788]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1957207329]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=2074449847]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=357205357]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=2123831008]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1720087351]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=555650127]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1264231492]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=485397617]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton8/GridContainer" unique_id=1758936365]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton9" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=304636771]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9" unique_id=1440910445]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=1372926903]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=1804986404]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=279819253]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=2018278977]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=334698403]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=771310855]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=1558870948]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=1444038067]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=811276907]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=236148779]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=314991840]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=2076698249]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=847191537]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=683650082]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=419836335]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=1489852466]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=539901495]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=1944146442]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=596957195]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton9/GridContainer" unique_id=1251331400]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
+
+[node name="TextureButton10" type="TextureButton" parent="halamanUI/hal2/ScrollContainer/VBoxContainer" unique_id=1249683219]
+custom_minimum_size = Vector2(165, 40)
+layout_mode = 2
+mouse_filter = 1
+
+[node name="GridContainer" type="GridContainer" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10" unique_id=960242576]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 167.0
+offset_bottom = 43.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 10
+
+[node name="TextureRect" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1570493595]
+layout_mode = 2
+texture = ExtResource("10_ilk7v")
+
+[node name="TextureRect2" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1418366522]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect3" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=546196890]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect4" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1392651134]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect5" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=351197970]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect6" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1699401597]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect7" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1752601639]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect9" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=575759917]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect10" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1883681155]
+layout_mode = 2
+texture = SubResource("AtlasTexture_8r4sp")
+
+[node name="TextureRect8" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=416121557]
+layout_mode = 2
+texture = SubResource("AtlasTexture_pui1t")
+
+[node name="TextureRect11" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=2035421404]
+layout_mode = 2
+texture = SubResource("AtlasTexture_qkxju")
+
+[node name="TextureRect12" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1758858994]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect13" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1478943913]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect14" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=922292858]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect15" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=779496395]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect16" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=352939614]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect17" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=591255454]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect18" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=556658771]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect19" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1036002893]
+layout_mode = 2
+texture = ExtResource("11_flkkw")
+
+[node name="TextureRect20" type="TextureRect" parent="halamanUI/hal2/ScrollContainer/VBoxContainer/TextureButton10/GridContainer" unique_id=1489594967]
+layout_mode = 2
+texture = ExtResource("12_flkkw")
 
 [node name="hal3" type="Control" parent="halamanUI" unique_id=2006523461]
 visible = false
